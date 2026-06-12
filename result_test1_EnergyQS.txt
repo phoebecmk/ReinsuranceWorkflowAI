@@ -1,0 +1,1657 @@
+{
+  "meta": {
+    "prior_workbook": "test1_EnergyQS_2024.xlsx",
+    "current_workbook": "test1_EnergyQS_2025.xlsx",
+    "run_time_utc": "2026-03-13T22:30:16.940054+00:00",
+    "comparability_mode": "strict",
+    "tolerances": {
+      "abs": 5000.0,
+      "rel": 0.01,
+      "rate_pp": 2.0
+    },
+    "schema_profiles": {
+      "prior": {
+        "present_tabs": [
+          "Intro",
+          "Premium summary",
+          "Rate change",
+          "Exposure listing",
+          "Exposure summary",
+          "Claim listing",
+          "Loss triangles"
+        ],
+        "triangle_inventory": [
+          "Total Incurred Loss and ALAE (AY, 12-120)"
+        ],
+        "has_policy_listing": true,
+        "has_claim_listing": true
+      },
+      "current": {
+        "present_tabs": [
+          "Intro",
+          "Premium summary",
+          "Rate change",
+          "Exposure listing",
+          "Exposure summary",
+          "Claim listing",
+          "Loss triangles"
+        ],
+        "triangle_inventory": [
+          "Total Incurred Loss and ALAE (AY, 12-120)"
+        ],
+        "has_policy_listing": true,
+        "has_claim_listing": true
+      }
+    }
+  },
+  "issues": [
+    {
+      "rule_id": "CLM-C",
+      "title": "Structural drift in claim fields (Status column removed)",
+      "severity": "High",
+      "context": "Claim listing schema (row 14 header) — Status present in prior, missing in current",
+      "grouping_key": "CLM-C::Claim listing schema (row 14 header) — Status present in prior, missing in current",
+      "instance_count": 1,
+      "delta_summary": null,
+      "where": {
+        "prior": {
+          "sheet": "Claim listing",
+          "range": "A14:S14"
+        },
+        "current": {
+          "sheet": "Claim listing",
+          "range": "A14:R14"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "sheet": "Claim listing"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim listing",
+              "cells": [
+                "I14"
+              ]
+            },
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "I14"
+              ],
+              "note": "Column header is GC/LS in current; no Status column present"
+            }
+          },
+          "prior_values": {
+            "Status_header": "Status"
+          },
+          "current_values": {
+            "Status_header": null
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Restore the Status column (or provide a mapping / definition). Missing Status blocks closed-claim stability checks (CLM-G) and reduces interpretability of claim development."
+    },
+    {
+      "rule_id": "CLM-B",
+      "title": "Missing large claims vs prior (unexplained within overlap AY window)",
+      "severity": "High",
+      "context": "Claim listing continuity; overlap AY 2020–2023; threshold note unchanged ($100k incurred loss)",
+      "grouping_key": "CLM-B::Claim listing continuity; overlap AY 2020–2023; threshold note unchanged ($100k incurred loss)",
+      "instance_count": 3,
+      "delta_summary": {
+        "missing_claim_count": 3,
+        "missing_claim_ids": [
+          "C--00521",
+          "C--00757",
+          "C--00869"
+        ]
+      },
+      "where": {
+        "prior": {
+          "sheet": "Claim listing",
+          "note": "Claims with incurred loss over $100000 and loss AY between 2019 and 2023 (A12)"
+        },
+        "current": {
+          "sheet": "Claim listing",
+          "note": "Claims with incurred loss over $100000 and loss AY between 2020 and 2024 (A12)"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C--00521"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim listing",
+              "cells": [
+                "A60",
+                "Q60"
+              ],
+              "note": "Claim ID and Total Incurred"
+            },
+            "current": {
+              "sheet": "Claim listing",
+              "note": "not_found"
+            }
+          },
+          "prior_values": {
+            "AY": 2020,
+            "Total_Incurred": 1568573.57,
+            "Incurred_Loss": 1218282.31
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00757"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim listing",
+              "cells": [
+                "A160",
+                "Q160"
+              ],
+              "note": "Claim ID and Total Incurred"
+            },
+            "current": {
+              "sheet": "Claim listing",
+              "note": "not_found"
+            }
+          },
+          "prior_values": {
+            "AY": 2022,
+            "Total_Incurred": 2061797.65,
+            "Incurred_Loss": 1860713.66
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00869"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim listing",
+              "cells": [
+                "A217",
+                "Q217"
+              ],
+              "note": "Claim ID and Total Incurred"
+            },
+            "current": {
+              "sheet": "Claim listing",
+              "note": "not_found"
+            }
+          },
+          "prior_values": {
+            "AY": 2022,
+            "Total_Incurred": 2507111.11,
+            "Incurred_Loss": 1992663.37
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm whether these claims should still be reported under the same $100k threshold and overlap AY window. If removed due to scope/segment filter, document and restate prior/current consistently; otherwise add back or explain."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Row-level arithmetic failure (component totals do not reconcile)",
+      "severity": "Critical",
+      "context": "Current Claim listing: check incurred loss = paid+outstanding; incurred ALAE = paid+outstanding; total incurred = incurred loss + incurred ALAE",
+      "grouping_key": "CLM-A::Current Claim listing: check incurred loss = paid+outstanding; incurred ALAE = paid+outstanding; total incurred = incurred loss + incurred ALAE",
+      "instance_count": 6,
+      "delta_summary": {
+        "count": 6,
+        "delta_min": -94691.09000000003,
+        "delta_max": 127662.53000000003
+      },
+      "where": {
+        "current": {
+          "sheet": "Claim listing",
+          "range": "A15:R239",
+          "note": "Columns K–Q contain paid/outstanding/incurred components and total incurred"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C--00897"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "M180",
+                "P180",
+                "Q180"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Total Incurred",
+            "value": 289025.38,
+            "expected": 227091.47
+          },
+          "deltas": {
+            "value_minus_expected": 61933.91
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00910"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "K185",
+                "L185",
+                "M185"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Incurred Loss",
+            "value": 692238.4,
+            "expected": 667254.5
+          },
+          "deltas": {
+            "value_minus_expected": 24983.900000000023
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00910"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "N185",
+                "O185",
+                "P185"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Incurred ALAE",
+            "value": 193622.08,
+            "expected": 186636.01
+          },
+          "deltas": {
+            "value_minus_expected": 6986.069999999978
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00910"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "M185",
+                "P185",
+                "Q185"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Total Incurred",
+            "value": 1013523.01,
+            "expected": 885860.48
+          },
+          "deltas": {
+            "value_minus_expected": 127662.53000000003
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00927"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "M193",
+                "P193",
+                "Q193"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Total Incurred",
+            "value": 235210.08,
+            "expected": 160890.31000000003
+          },
+          "deltas": {
+            "value_minus_expected": 74319.76999999996
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00938"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "M198",
+                "P198",
+                "Q198"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "field": "Total Incurred",
+            "value": 253101.57,
+            "expected": 347792.66000000003
+          },
+          "deltas": {
+            "value_minus_expected": -94691.09000000003
+          },
+          "not_found": false
+        }
+      ],
+      "samples_returned": 6,
+      "suggested_action": "Fix the formulas or source extracts for the affected rows. If Total Incurred includes additional components beyond Incurred Loss + Incurred ALAE, add those columns and define them explicitly."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Date logic violation (Loss Date after Reporting Date)",
+      "severity": "High",
+      "context": "Current Claim listing date integrity: loss_date must be ≤ reporting_date",
+      "grouping_key": "CLM-A::Current Claim listing date integrity: loss_date must be ≤ reporting_date",
+      "instance_count": 2,
+      "delta_summary": {
+        "count": 2
+      },
+      "where": {
+        "current": {
+          "sheet": "Claim listing",
+          "cells": [
+            "C14",
+            "D14"
+          ],
+          "note": "Loss Date and Reporting Date columns"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C--01002"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "C225",
+                "D225"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Loss Date": "2024-07-14",
+            "Reporting Date": "2024-06-09"
+          },
+          "deltas": null,
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--01019"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "C233",
+                "D233"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Loss Date": "2024-07-11",
+            "Reporting Date": "2022-10-17"
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Correct the Reporting Date (or Loss Date) for these claims; if Reporting Date is intended as something else (e.g., evaluation date), rename/define the field."
+    },
+    {
+      "rule_id": "CLM-F",
+      "title": "Description–severity mismatch (minor narrative with very large incurred)",
+      "severity": "Medium",
+      "context": "Heuristic scan: 'minor' keywords with Total Incurred ≥ $1,000,000",
+      "grouping_key": "CLM-F::Heuristic scan: 'minor' keywords with Total Incurred ≥ $1,000,000",
+      "instance_count": 2,
+      "delta_summary": {
+        "count": 2
+      },
+      "where": {
+        "current": {
+          "sheet": "Claim listing",
+          "range": "Q15:R239"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C--00779"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "Q121",
+                "R121"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Total Incurred": 1104030.87,
+            "Description_snippet": "Small flash fire at line heater after delayed ignition; minor burns and repair.",
+            "trigger": "minor"
+          },
+          "deltas": null,
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "claim_id": "C--00979"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim listing",
+              "cells": [
+                "Q217",
+                "R217"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Total Incurred": 4072832.14,
+            "Description_snippet": "Minor rear-end in traffic; bumper damage.",
+            "trigger": "minor"
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Validate that the descriptions are mapped to the correct claim IDs and confirm currency/units. If accurate, add brief context (e.g., burn severity/litigation) to justify multi-million incurred."
+    },
+    {
+      "rule_id": "EXP-B",
+      "title": "Structural drift in exposure fields (SIC Code column removed)",
+      "severity": "Low",
+      "context": "Exposure listing schema — SIC Code present in prior, missing in current",
+      "grouping_key": "EXP-B::Exposure listing schema — SIC Code present in prior, missing in current",
+      "instance_count": 1,
+      "delta_summary": null,
+      "where": {
+        "prior": {
+          "sheet": "Exposure listing",
+          "range": "A14:L14"
+        },
+        "current": {
+          "sheet": "Exposure listing",
+          "range": "A14:K14"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "sheet": "Exposure listing"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "J14"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "Column J is Written Premium in current; no SIC Code column present"
+            }
+          },
+          "prior_values": {
+            "SIC Code_header": "SIC Code"
+          },
+          "current_values": {
+            "SIC Code_header": null
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "If SIC is still available, reinstate it (or provide an alternate industry field). If intentionally removed, document the change."
+    },
+    {
+      "rule_id": "EXP-A",
+      "title": "Obvious exposure-row errors (negative written premium)",
+      "severity": "Critical",
+      "context": "Exposure listing row-level validation: Written Premium must be ≥ 0 unless explicitly documented as return/cancellation premium",
+      "grouping_key": "EXP-A::Exposure listing row-level validation: Written Premium must be ≥ 0 unless explicitly documented as return/cancellation premium",
+      "instance_count": 3,
+      "delta_summary": {
+        "count": 3,
+        "min_written_premium": -2780.3,
+        "max_written_premium": -137.2
+      },
+      "where": {
+        "current": {
+          "sheet": "Exposure listing",
+          "range": "A15:K4611"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "policy_id": "P-2024-00393"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "K750"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Written Premium": -382.47
+          },
+          "deltas": null,
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "policy_id": "P-2024-00900"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "K1244"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Written Premium": -2780.3
+          },
+          "deltas": null,
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "policy_id": "P-2024-01470"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "K1796"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Written Premium": -137.2
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm whether these are cancellations/return premiums. If not, correct the sign or remove test rows. If yes, label them explicitly and confirm how they are treated in premium totals."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top prior policies/insureds missing in current submission (continuity check)",
+      "severity": "Medium",
+      "context": "Top-N continuity (N=25 by Written Premium and N=25 by Limit; union by Insured ID) — match by Insured ID",
+      "grouping_key": "EXP-E::Top-N continuity (N=25 by Written Premium and N=25 by Limit; union by Insured ID) — match by Insured ID",
+      "instance_count": 20,
+      "delta_summary": {
+        "top_union_insured_count": 49,
+        "missing_in_current_count": 20,
+        "missing_share": 0.40816326530612246
+      },
+      "where": {
+        "prior": {
+          "sheet": "Exposure listing",
+          "note": "Top-N rows based on Written Premium (col K) and Limit (col L)"
+        },
+        "current": {
+          "sheet": "Exposure listing",
+          "note": "Searched for same Insured IDs in col B"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00039"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B546",
+                "A546",
+                "K546",
+                "L546"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-00214",
+            "Written Premium": 97552.83,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2023-00020"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B440",
+                "A440",
+                "K440",
+                "L440"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-00108",
+            "Written Premium": 97514.39,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00484"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3033",
+                "A3033",
+                "K3033",
+                "L3033"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-02701",
+            "Written Premium": 97307.65,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2021-00837"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3425",
+                "A3425",
+                "K3425",
+                "L3425"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03093",
+            "Written Premium": 96885.06,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00530"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3363",
+                "A3363",
+                "K3363",
+                "L3363"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03031",
+            "Written Premium": 96503.17,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2019-00623"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3174",
+                "A3174",
+                "K3174",
+                "L3174"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-02842",
+            "Written Premium": 96493.93,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2021-01007"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B4138",
+                "A4138",
+                "K4138",
+                "L4138"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03806",
+            "Written Premium": 96461.76,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2023-00620"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3382",
+                "A3382",
+                "K3382",
+                "L3382"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03050",
+            "Written Premium": 96060.86,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00137"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B1129",
+                "A1129",
+                "K1129",
+                "L1129"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-00797",
+            "Written Premium": 96053.16,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2021-00793"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3258",
+                "A3258",
+                "K3258",
+                "L3258"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-02926",
+            "Written Premium": 95611.99,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00323"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B2093",
+                "A2093",
+                "K2093",
+                "L2093"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01761",
+            "Written Premium": 95197.85,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2018-00199"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B1455",
+                "A1455",
+                "K1455",
+                "L1455"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01123",
+            "Written Premium": 95144.77,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2021-00362"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B1716",
+                "A1716",
+                "K1716",
+                "L1716"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01384",
+            "Written Premium": 95086.9,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2020-00549"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B4106",
+                "A4106",
+                "K4106",
+                "L4106"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03774",
+            "Written Premium": 94838.83,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2023-00062"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B602",
+                "A602",
+                "K602",
+                "L602"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-00270",
+            "Written Premium": 94673.21,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2023-00332"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B1910",
+                "A1910",
+                "K1910",
+                "L1910"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01578",
+            "Written Premium": 94510.62,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2015-00293"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B2223",
+                "A2223",
+                "K2223",
+                "L2223"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01891",
+            "Written Premium": 94118.49,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2022-00187"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B1375",
+                "A1375",
+                "K1375",
+                "L1375"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-01043",
+            "Written Premium": 94089.55,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2016-00554"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B3426",
+                "A3426",
+                "K3426",
+                "L3426"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03094",
+            "Written Premium": 92756.77,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        },
+        {
+          "entity_key": {
+            "insured_id": "I-2019-00908"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure listing",
+              "cells": [
+                "B4292",
+                "A4292",
+                "K4292",
+                "L4292"
+              ]
+            },
+            "current": {
+              "sheet": "Exposure listing",
+              "note": "not_found by Insured ID"
+            }
+          },
+          "prior_values": {
+            "Policy ID": "P-2023-03960",
+            "Written Premium": 88325.76,
+            "Limit": 10000000.0
+          },
+          "current_values": null,
+          "deltas": null,
+          "not_found": true
+        }
+      ],
+      "samples_returned": 20,
+      "suggested_action": "Confirm whether Insured ID definitions changed, or whether these accounts non-renewed/moved. If Insured IDs were re-keyed, provide a mapping table; otherwise provide non-renewal/portfolio-bridge explanation."
+    },
+    {
+      "rule_id": "PRM-C",
+      "title": "Current projection vs historical trend (projection materially below recent full years)",
+      "severity": "High",
+      "context": "Treaty Year Subject Written Premium (GWP) — 2025 Proj vs average of 2022–2023",
+      "grouping_key": "PRM-C::Treaty Year Subject Written Premium (GWP) — 2025 Proj vs average of 2022–2023",
+      "instance_count": 1,
+      "delta_summary": {
+        "benchmark_avg_2022_2023": 76488478.5,
+        "projection": 49400000.0,
+        "delta": -27088478.5,
+        "pct_delta": -0.3541510961026634
+      },
+      "where": {
+        "current": {
+          "sheet": "Premium summary",
+          "cells": [
+            "J11",
+            "K11",
+            "N11"
+          ]
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "metric": "TY Subject Written Premium"
+          },
+          "where": {
+            "current": {
+              "sheet": "Premium summary",
+              "cells": [
+                "N11"
+              ]
+            },
+            "prior": {
+              "sheet": "Premium summary",
+              "cells": [
+                "M11"
+              ],
+              "note": "Prior year had 2024 Proj; used only for context"
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "2025_proj": 49400000.0,
+            "benchmark_avg_2022_2023": 76488478.5
+          },
+          "deltas": {
+            "proj_minus_benchmark": -27088478.5,
+            "pct_vs_benchmark": -0.3541510961026634
+          },
+          "not_found": false
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm whether 2025 is a partial-year or scope-filtered projection. If full-year, provide business plan/portfolio bridge (non-renewals, underwriting actions, distribution changes) and reconcile to exposure counts and rate change assumptions."
+    },
+    {
+      "rule_id": "RTC-C",
+      "title": "Projected rate change is implausible vs historical band",
+      "severity": "High",
+      "context": "Rate change — 2025 projected rate outside historical range",
+      "grouping_key": "RTC-C::Rate change — 2025 projected rate outside historical range",
+      "instance_count": 1,
+      "delta_summary": null,
+      "where": {
+        "current": {
+          "sheet": "Rate change",
+          "cells": [
+            "B22"
+          ],
+          "note": "2025 Projected"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "year": "2025 Projected"
+          },
+          "where": {
+            "current": {
+              "sheet": "Rate change",
+              "cells": [
+                "A22",
+                "B22"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "2025_projected_rate_pct": -13.8
+          },
+          "deltas": null,
+          "not_found": false
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Validate the sign and basis (written vs earned; GC-only vs all). If correct, provide rationale (market dislocation, portfolio/mix shift). If not, correct the projected rate."
+    },
+    {
+      "rule_id": "TRI-B",
+      "title": "Triangle edits (values changed in cells that should be stable year-over-year)",
+      "severity": "High",
+      "context": "Loss triangles — compare only previously observed cells (non-zero in prior); tolerance max(1%, $5k)",
+      "grouping_key": "TRI-B::Loss triangles — compare only previously observed cells (non-zero in prior); tolerance max(1%, $5k)",
+      "instance_count": 7,
+      "delta_summary": {
+        "count": 7,
+        "delta_min": -4679752.950000003,
+        "delta_max": 7655668.0
+      },
+      "where": {
+        "prior": {
+          "sheet": "Loss triangles",
+          "range": "A15:L25"
+        },
+        "current": {
+          "sheet": "Loss triangles",
+          "range": "A15:L26"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "AY": 2014,
+            "triangle_field": "Earned Premium"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B16"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B16"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 14575250.0
+          },
+          "current_values": {
+            "value": 11660200.0
+          },
+          "deltas": {
+            "current_minus_prior": -2915050.0
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2015,
+            "triangle_field": "Earned Premium"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B17"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B17"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 31198353.0
+          },
+          "current_values": {
+            "value": 26518600.049999997
+          },
+          "deltas": {
+            "current_minus_prior": -4679752.950000003
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2016,
+            "triangle_field": "Earned Premium"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B18"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B18"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 38231010.0
+          },
+          "current_values": {
+            "value": 35172529.2
+          },
+          "deltas": {
+            "current_minus_prior": -3058480.799999997
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2020,
+            "triangle_field": "Dev48"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "F22"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "F22"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 25542504.0
+          },
+          "current_values": {
+            "value": 25961481.56
+          },
+          "deltas": {
+            "current_minus_prior": 418977.55999999866
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2021,
+            "triangle_field": "Dev36"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "E23"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "E23"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 22311949.0
+          },
+          "current_values": {
+            "value": 23253458.7
+          },
+          "deltas": {
+            "current_minus_prior": 941509.6999999993
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2022,
+            "triangle_field": "Dev24"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "D24"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "D24"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 33314288.0
+          },
+          "current_values": {
+            "value": 36134222.3
+          },
+          "deltas": {
+            "current_minus_prior": 2819934.299999997
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2023,
+            "triangle_field": "Earned Premium"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B25"
+              ]
+            },
+            "current": {
+              "sheet": "Loss triangles",
+              "cells": [
+                "B25"
+              ]
+            }
+          },
+          "prior_values": {
+            "value": 66582242.0
+          },
+          "current_values": {
+            "value": 74237910.0
+          },
+          "deltas": {
+            "current_minus_prior": 7655668.0
+          },
+          "not_found": false
+        }
+      ],
+      "samples_returned": 7,
+      "suggested_action": "Confirm whether the triangle was restated (scope/segment/filter, data corrections, or net vs gross). If restated, document the change and provide a restated prior-year view under the new basis; otherwise correct the triangle source."
+    },
+    {
+      "rule_id": "TRI-C",
+      "title": "Claim aggregates exceed triangle diagonal (scope/definition inconsistency)",
+      "severity": "High",
+      "context": "Current submission: sum of listed claim Total Incurred by AY should not exceed the triangle diagonal for the same AY",
+      "grouping_key": "TRI-C::Current submission: sum of listed claim Total Incurred by AY should not exceed the triangle diagonal for the same AY",
+      "instance_count": 2,
+      "delta_summary": {
+        "count": 2,
+        "max_excess": 9219818.520000003
+      },
+      "where": {
+        "current": {
+          "sheet": "Claim listing",
+          "range": "A15:R239"
+        },
+        "current_triangle": {
+          "sheet": "Loss triangles",
+          "range": "A15:L26"
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "AY": 2023
+          },
+          "where": {
+            "current": {
+              "claims": {
+                "sheet": "Claim listing",
+                "range": "Q15:Q239",
+                "filter": "AY==2023",
+                "note": "Sum of Total Incurred for listed (>$100k) claims"
+              },
+              "triangle": {
+                "sheet": "Loss triangles",
+                "cells": [
+                  "D25"
+                ],
+                "note": "Diagonal / latest observed cell for AY"
+              }
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "claims_sum_total_incurred": 43205838.52,
+            "triangle_diagonal": 33986020.0
+          },
+          "deltas": {
+            "claims_minus_triangle": 9219818.520000003
+          },
+          "not_found": false
+        },
+        {
+          "entity_key": {
+            "AY": 2024
+          },
+          "where": {
+            "current": {
+              "claims": {
+                "sheet": "Claim listing",
+                "range": "Q15:Q239",
+                "filter": "AY==2024",
+                "note": "Sum of Total Incurred for listed (>$100k) claims"
+              },
+              "triangle": {
+                "sheet": "Loss triangles",
+                "cells": [
+                  "C26"
+                ],
+                "note": "Diagonal / latest observed cell for AY"
+              }
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "claims_sum_total_incurred": 12655326.75,
+            "triangle_diagonal": 8423744.3
+          },
+          "deltas": {
+            "claims_minus_triangle": 4231582.449999999
+          },
+          "not_found": false
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Reconcile scope and definitions between the claim listing and triangle (gross vs net, loss+ALAE definition, inclusion filters). If the triangle is a subset (e.g., GC-only) ensure the claim listing uses the same filter, or provide a bridge."
+    }
+  ]
+}

@@ -1,0 +1,1287 @@
+{
+  "meta": {
+    "prior_workbook": "test1_UmbrellaXoL_2024.xlsx",
+    "current_workbook": "test1_UmbrellaXoL_2025.xlsx",
+    "run_time_utc": "2026-02-14T18:23:33Z",
+    "comparability_mode": "strict",
+    "tolerances": {
+      "abs": 5000,
+      "rel": 0.01,
+      "rate_pp": 2.0,
+      "proj_trend_rel": 0.2,
+      "proj_trend_abs_combined": 250000
+    },
+    "schema_profiles": {
+      "prior": {
+        "present_tabs": [
+          "Intro",
+          "WP by State & Segment",
+          "Large Claims (subline 1)",
+          "Large Claims (subline 2)",
+          "Large Claims (subline 3)",
+          "Rate Change (subline 1)",
+          "Rate Change (subline 2)",
+          "Rate Change (subline 3)",
+          "Limit Profile (in-force)"
+        ],
+        "triangle_inventory": [],
+        "has_policy_listing": false,
+        "has_claim_listing": true,
+        "notable_basis_notes": {
+          "wp_sheet_data_as_of": "2023-11-30",
+          "claims_data_as_of": "2023-11-30"
+        }
+      },
+      "current": {
+        "present_tabs": [
+          "Intro",
+          "WP by State & Segment",
+          "Large Claims (subline 1)",
+          "Large Claims (subline 2)",
+          "Rate Change (subline 1)",
+          "Rate Change (subline 2)",
+          "Limit Profile (in-force)"
+        ],
+        "triangle_inventory": [],
+        "has_policy_listing": false,
+        "has_claim_listing": true,
+        "notable_basis_notes": {
+          "wp_sheet_data_as_of": "2024-11-30",
+          "claims_data_as_of": "2024-11-30"
+        }
+      }
+    },
+    "run_status": "complete",
+    "skipped_checks": [
+      {
+        "check_unit": "EXP-A|policy_row_validation",
+        "reason": "No policy-level exposure listing provided in either submission."
+      },
+      {
+        "check_unit": "EXP-E|top_policies_continuity",
+        "reason": "No policy-level exposure listing provided."
+      },
+      {
+        "check_unit": "PRM-D|exposure_to_premium_reconcile",
+        "reason": "No exposure listing with written premium provided."
+      },
+      {
+        "check_unit": "TRI-*|triangle_checks",
+        "reason": "No loss triangles provided in either submission."
+      },
+      {
+        "check_unit": "PRM-B|prior_proj_vs_current_actual",
+        "reason": "No like-for-like projection/actual period pairing found across years in provided exhibits."
+      }
+    ]
+  },
+  "issues": [
+    {
+      "rule_id": "OTH-A",
+      "title": "Program terms changed materially (retention/limit, reinstatements, commission)",
+      "severity": "High",
+      "context": {
+        "basis": "Treaty terms",
+        "unit": "text"
+      },
+      "grouping_key": "OTH-A|program_terms",
+      "instance_count": 3,
+      "delta_summary": {
+        "count": 3
+      },
+      "instances": [
+        {
+          "entity_key": "program_terms",
+          "fields": [
+            "Retention & Limit"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Intro",
+              "cell": "B9"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Intro",
+              "cell": "B9"
+            }
+          },
+          "prior_values": {
+            "Retention & Limit": "$10,000,000 xs $1,000,000"
+          },
+          "current_values": {
+            "Retention & Limit": "$5,000,000 xs $5,000,000"
+          },
+          "deltas": {
+            "note": "structure changed"
+          }
+        },
+        {
+          "entity_key": "program_terms",
+          "fields": [
+            "Reinstatements"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Intro",
+              "cell": "B10"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Intro",
+              "cell": "B10"
+            }
+          },
+          "prior_values": {
+            "Reinstatements": "1 free; 1 @ 100%"
+          },
+          "current_values": {
+            "Reinstatements": "2 free; 2 @ 100%"
+          },
+          "deltas": {
+            "note": "reinstatement terms changed"
+          }
+        },
+        {
+          "entity_key": "program_terms",
+          "fields": [
+            "Commission"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Intro",
+              "cell": "B11"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Intro",
+              "cell": "B11"
+            }
+          },
+          "prior_values": {
+            "Commission": "10% broker B; 5% on reinstatements"
+          },
+          "current_values": {
+            "Commission": null
+          },
+          "deltas": {
+            "note": "commission/brokerage missing or changed"
+          }
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm intended treaty structure change; ensure pricing model assumptions and any experience restatements are updated consistently."
+    },
+    {
+      "rule_id": "SEC-A",
+      "title": "Section/subline removed: Subline 3 exhibits absent in current submission",
+      "severity": "High",
+      "context": {
+        "scope": "Subline 3",
+        "basis": "claims/premium/exposure exhibits"
+      },
+      "grouping_key": "SEC-A|subline3_removed",
+      "instance_count": 5,
+      "delta_summary": {
+        "missing_sheets_count": 2,
+        "prior_subline3_claim_count": 236,
+        "prior_subline3_inforce_premium": 51888392.83
+      },
+      "instances": [
+        {
+          "entity_key": "subline_3",
+          "fields": [
+            "Subline inventory"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Intro",
+              "cell": "A16"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Intro",
+              "cell": "A15"
+            }
+          },
+          "prior_values": {
+            "subline_3_present": true
+          },
+          "current_values": {
+            "subline_3_present": false
+          },
+          "deltas": {
+            "note": "Subline 3 removed from subline list"
+          }
+        },
+        {
+          "entity_key": "subline_3",
+          "fields": [
+            "sheet_missing"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 3)"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 3)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "sheet_present": true
+          },
+          "current_values": {
+            "sheet_present": false
+          },
+          "deltas": {}
+        },
+        {
+          "entity_key": "subline_3",
+          "fields": [
+            "sheet_missing"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Rate Change (subline 3)"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Rate Change (subline 3)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "sheet_present": true
+          },
+          "current_values": {
+            "sheet_present": false
+          },
+          "deltas": {}
+        },
+        {
+          "entity_key": "subline_3",
+          "fields": [
+            "WP by State & Segment block"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "WP by State & Segment",
+              "range": "A172:K224"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "WP by State & Segment",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "block_title": "Legacy subline3 Historical Written Premium by State",
+            "prior_subline3_claim_count": 236
+          },
+          "current_values": {
+            "block_present": false
+          },
+          "deltas": {}
+        },
+        {
+          "entity_key": "subline_3",
+          "fields": [
+            "Limit Profile (in-force) block"
+          ],
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "range": "A33:D40"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "inforce_premium_sum": 51888392.83,
+            "policy_count": 3321
+          },
+          "current_values": {
+            "block_present": false
+          },
+          "deltas": {}
+        }
+      ],
+      "samples_returned": 5,
+      "suggested_action": "Confirm whether Subline 3 was exited/moved to another treaty or intentionally excluded. If scope changed, provide a bridge/restated exhibits so year-over-year comparisons remain valid.",
+      "evidence_csv_base64": "Y2xhaW1faWRfcHJpb3Jfc3VibGluZTMNCkMxLS0wMDAwMQ0KQzEtLTAwMDAyDQpDMS0tMDAwMDkNCkMxLS0wMDAxMA0KQzEtLTAwMDEyDQpDMS0tMDAwMTQNCkMxLS0wMDAxOQ0KQzEtLTAwMDI1DQpDMS0tMDAwMjkNCkMxLS0wMDAzMQ0KQzEtLTAwMDMyDQpDMS0tMDAwMzMNCkMxLS0wMDAzOA0KQzEtLTAwMDQwDQpDMS0tMDAwNDMNCkMxLS0wMDA0NQ0KQzEtLTAwMDQ4DQpDMS0tMDAwNDkNCkMxLS0wMDA1MA0KQzEtLTAwMDUyDQpDMS0tMDAwNTgNCkMxLS0wMDA1OQ0KQzEtLTAwMDYxDQpDMS0tMDAwNjINCkMxLS0wMDA2Ng0KQzEtLTAwMDY4DQpDMS0tMDAwNjkNCkMxLS0wMDA3MA0KQzEtLTAwMDcyDQpDMS0tMDAwNzMNCkMxLS0wMDA3NA0KQzEtLTAwMDc2DQpDMS0tMDAwNzcNCkMxLS0wMDA3OA0KQzEtLTAwMDc5DQpDMS0tMDAwODANCkMxLS0wMDA4NA0KQzEtLTAwMDg1DQpDMS0tMDAwODcNCkMxLS0wMDA4OQ0KQzEtLTAwMDkwDQpDMS0tMDAwOTENCkMxLS0wMDA5Mg0KQzEtLTAwMDk2DQpDMS0tMDAwOTcNCkMxLS0wMDA5OQ0KQzEtLTAwMTAxDQpDMS0tMDAxMDMNCkMxLS0wMDEwNA0KQzEtLTAwMTA1DQpDMS0tMDAxMDgNCkMxLS0wMDExMA0KQzEtLTAwMTEyDQpDMS0tMDAxMTMNCkMxLS0wMDExNQ0KQzEtLTAwMTE2DQpDMS0tMDAxMTgNCkMxLS0wMDEyMQ0KQzEtLTAwMTI0DQpDMS0tMDAxMjUNCkMxLS0wMDEyNg0KQzEtLTAwMTI5DQpDMS0tMDAxMzINCkMxLS0wMDEzMw0KQzEtLTAwMTM1DQpDMS0tMDAxMzYNCkMxLS0wMDEzNw0KQzEtLTAwMTQzDQpDMS0tMDAxNDQNCkMxLS0wMDE0Ng0KQzEtLTAwMTUwDQpDMS0tMDAxNTENCkMxLS0wMDE1Mg0KQzEtLTAwMTUzDQpDMS0tMDAxNTUNCkMxLS0wMDE1OA0KQzEtLTAwMTU5DQpDMS0tMDAxNjENCkMxLS0wMDE2Mg0KQzEtLTAwMTYzDQpDMS0tMDAxNjUNCkMxLS0wMDE2Ng0KQzEtLTAwMTY4DQpDMS0tMDAxNjkNCkMxLS0wMDE3MA0KQzEtLTAwMTcxDQpDMS0tMDAxNzINCkMxLS0wMDE3NQ0KQzEtLTAwMTgxDQpDMS0tMDAxODMNCkMxLS0wMDE4NA0KQzEtLTAwMTg2DQpDMS0tMDAxODkNCkMxLS0wMDE5MQ0KQzEtLTAwMTkzDQpDMS0tMDAxOTQNCkMxLS0wMDE5NQ0KQzEtLTAwMTk3DQpDMS0tMDAxOTkNCkMxLS0wMDIwMQ0KQzEtLTAwMjAyDQpDMS0tMDAyMDQNCkMxLS0wMDIwNQ0KQzEtLTAwMjA2DQpDMS0tMDAyMDcNCkMxLS0wMDIxMA0KQzEtLTAwMjExDQpDMS0tMDAyMTINCkMxLS0wMDIxMw0KQzEtLTAwMjE0DQpDMS0tMDAyMTUNCkMxLS0wMDIxNw0KQzEtLTAwMjE5DQpDMS0tMDAyMjENCkMxLS0wMDIyNA0KQzEtLTAwMjI1DQpDMS0tMDAyMjcNCkMxLS0wMDIyOQ0KQzEtLTAwMjMxDQpDMS0tMDAyMzINCkMxLS0wMDIzNQ0KQzEtLTAwMjM3DQpDMS0tMDAyMzkNCkMxLS0wMDI0MQ0KQzEtLTAwMjQyDQpDMS0tMDAyNDMNCkMxLS0wMDI0NA0KQzEtLTAwMjQ1DQpDMS0tMDAyNTANCkMxLS0wMDI1MQ0KQzEtLTAwMjUyDQpDMS0tMDAyNTMNCkMxLS0wMDI1OA0KQzEtLTAwMjYxDQpDMS0tMDAyNjQNCkMxLS0wMDI2Ng0KQzEtLTAwMjczDQpDMS0tMDAyNzQNCkMxLS0wMDI3OA0KQzEtLTAwMjc5DQpDMS0tMDAyODANCkMxLS0wMDI4Mg0KQzEtLTAwMjgzDQpDMS0tMDAyODQNCkMxLS0wMDI4NQ0KQzEtLTAwMjg2DQpDMS0tMDAyODcNCkMxLS0wMDI4OQ0KQzEtLTAwMjkxDQpDMS0tMDAyOTMNCkMxLS0wMDI5OA0KQzEtLTAwMjk5DQpDMS0tMDAzMDANCkMxLS0wMDMwMg0KQzEtLTAwMzA0DQpDMS0tMDAzMDUNCkMxLS0wMDMwNw0KQzEtLTAwMzA5DQpDMS0tMDAzMTENCkMxLS0wMDMxMg0KQzEtLTAwMzEzDQpDMS0tMDAzMTcNCkMxLS0wMDMxOA0KQzEtLTAwMzIxDQpDMS0tMDAzMjINCkMxLS0wMDMyNw0KQzEtLTAwMzMwDQpDMS0tMDAzMzMNCkMxLS0wMDMzNQ0KQzEtLTAwMzM2DQpDMS0tMDAzMzcNCkMxLS0wMDM0MQ0KQzEtLTAwMzQ3DQpDMS0tMDAzNDkNCkMxLS0wMDM1MA0KQzEtLTAwMzU1DQpDMS0tMDAzNjINCkMxLS0wMDM2Mw0KQzEtLTAwMzY0DQpDMS0tMDAzNjUNCkMxLS0wMDM2Ng0KQzEtLTAwMzY3DQpDMS0tMDAzNjgNCkMxLS0wMDM3MA0KQzEtLTAwMzcxDQpDMS0tMDAzNzINCkMxLS0wMDM3Mw0KQzEtLTAwMzc0DQpDMS0tMDAzNzcNCkMxLS0wMDM4MA0KQzEtLTAwMzgxDQpDMS0tMDAzODUNCkMxLS0wMDM4OA0KQzEtLTAwMzg5DQpDMS0tMDAzOTENCkMxLS0wMDM5Mw0KQzEtLTAwMzk0DQpDMS0tMDAzOTUNCkMxLS0wMDM5OQ0KQzEtLTAwNDAyDQpDMS0tMDA0MDUNCkMxLS0wMDQwNg0KQzEtLTAwNDA5DQpDMS0tMDA0MTANCkMxLS0wMDQxNA0KQzEtLTAwNDE1DQpDMS0tMDA0MTgNCkMxLS0wMDQyMQ0KQzEtLTAwNDI2DQpDMS0tMDA0MjgNCkMxLS0wMDQzMA0KQzEtLTAwNDMyDQpDMS0tMDA0MzMNCkMxLS0wMDQzNA0KQzEtLTAwNDQwDQpDMS0tMDA0NDINCkMxLS0wMDQ0Mw0KQzEtLTAwNDQ2DQpDMS0tMDA0NDkNCkMxLS0wMDQ1MA0KQzEtLTAwNDUxDQpDMS0tMDA0NTMNCkMxLS0wMDQ1NQ0KQzEtLTAwNDU2DQpDMS0tMDA0NTgNCkMxLS0wMDQ1OQ0KQzEtLTAwNDYwDQpDMS0tMDA0NjENCkMxLS0wMDQ2Mg0KQzEtLTAwNDY3DQpDMS0tMDA0NjkNCkMxLS0wMDQ3MQ0KQzEtLTAwNDcyDQpDMS0tMDA0NzUNCkMxLS0wMDQ3Ng0KQzEtLTAwNDc3DQo="
+    },
+    {
+      "rule_id": "CLM-B",
+      "title": "Missing large claims vs prior (Subline 2) — unexplained within overlap window",
+      "severity": "High",
+      "context": {
+        "sheet": "Large Claims (subline 2)",
+        "overlap_ay": [
+          2020,
+          2023
+        ],
+        "inferred_current_threshold_total_incurred": 57014.23
+      },
+      "grouping_key": "CLM-B|subline2_missing_claims_unexplained",
+      "instance_count": 7,
+      "delta_summary": {
+        "missing_claim_count": 7,
+        "sum_prior_total_incurred": 12448211.36,
+        "min_prior_total_incurred": 1257754.35,
+        "max_prior_total_incurred": 2758421.21
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1--00232"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A95"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2022,
+            "Total Incurred": 1492642.64,
+            "Policy Number": "P22-2-00929",
+            "Loss State": "PA",
+            "Claim Status": "Closed"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00235"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A96"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2022,
+            "Total Incurred": 2758421.21,
+            "Policy Number": "P21-2-02084",
+            "Loss State": "MI",
+            "Claim Status": "Closed"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00252"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A106"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2022,
+            "Total Incurred": 1394151.8,
+            "Policy Number": "P21-2-02619",
+            "Loss State": "CO",
+            "Claim Status": "Closed"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00260"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A110"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2022,
+            "Total Incurred": 1257754.35,
+            "Policy Number": "P22-2-00075",
+            "Loss State": "NY",
+            "Claim Status": "Closed"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00318"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A136"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2022,
+            "Total Incurred": 2038620.19,
+            "Policy Number": "P22-2-01253",
+            "Loss State": "MD",
+            "Claim Status": "Closed"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00436"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A180"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2023,
+            "Total Incurred": 2074471.94,
+            "Policy Number": "P22-2-02572",
+            "Loss State": "TX",
+            "Claim Status": "Open"
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00469"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A194"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "not_found": true
+            }
+          },
+          "prior_values": {
+            "Accident Year": 2023,
+            "Total Incurred": 1432149.23,
+            "Policy Number": "P22-2-02055",
+            "Loss State": "NY",
+            "Claim Status": "Open"
+          },
+          "current_values": null,
+          "deltas": null
+        }
+      ],
+      "samples_returned": 7,
+      "suggested_action": "Confirm whether these claims were re-keyed/reclassified to another segment, or removed in error. Provide an updated listing including these claims or an explanation (e.g., moved to a different treaty/section)."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Claim date logic violations (Accident Date vs Policy Eff / Accident Year mismatch)",
+      "severity": "Critical",
+      "context": {
+        "sheet": "Large Claims (subline 2)",
+        "as_of": "2024-11-30"
+      },
+      "grouping_key": "CLM-A|date_logic_subline2",
+      "instance_count": 2,
+      "delta_summary": {
+        "count": 2
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1--00414"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A165"
+            },
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A170"
+            }
+          },
+          "current_values": {
+            "issue": "Accident Date before policy eff",
+            "value_a": "2022-06-23",
+            "value_b": "2022-07-10"
+          },
+          "prior_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00414"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A165"
+            },
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A170"
+            }
+          },
+          "current_values": {
+            "issue": "Accident Year != year(Accident Date)",
+            "value_a": "2023",
+            "value_b": "2022"
+          },
+          "prior_values": null,
+          "deltas": null
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Correct the affected claim’s dates/year fields (or confirm whether policy eff date is wrong). These violations can break AY assignments and coverage period checks used in pricing."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Closed claim attribute drift (Subline 2) — stable fields changed year-over-year",
+      "severity": "High",
+      "context": {
+        "sheet": "Large Claims (subline 2)",
+        "stable_status": "Closed"
+      },
+      "grouping_key": "CLM-G|subline2_closed_attribute_drift",
+      "instance_count": 2,
+      "delta_summary": {
+        "affected_claims": 2,
+        "field_change_counts": {
+          "Company Name": 1,
+          "Policy Eff Date": 1,
+          "Accident Date": 1
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1--00237"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A98"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A96"
+            }
+          },
+          "prior_values": {
+            "Company Name": "20-2-00174"
+          },
+          "current_values": {
+            "Company Name": "20-2-00408"
+          },
+          "deltas": {
+            "changed_fields": [
+              "Company Name"
+            ]
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00414"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A170"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A165"
+            }
+          },
+          "prior_values": {
+            "Policy Eff Date": "2022-10-07",
+            "Accident Date": "2023-06-23"
+          },
+          "current_values": {
+            "Policy Eff Date": "2022-07-10",
+            "Accident Date": "2022-06-23"
+          },
+          "deltas": {
+            "changed_fields": [
+              "Policy Eff Date",
+              "Accident Date"
+            ]
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Validate claim-key linkage and confirm which attributes are correct (especially dates and insured/company identifiers). For closed claims, these fields should rarely change."
+    },
+    {
+      "rule_id": "CLM-C",
+      "title": "Structural drift in large-claim fields (Subline 1): Loss State removed; ANO/DCC replaced by combined Expense",
+      "severity": "High",
+      "context": {
+        "sheet": "Large Claims (subline 1)"
+      },
+      "grouping_key": "CLM-C|subline1_schema_drift",
+      "instance_count": 1,
+      "delta_summary": {
+        "missing_columns_count": 3,
+        "added_columns_count": 1
+      },
+      "instances": [
+        {
+          "entity_key": "schema",
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Large Claims (subline 1)",
+              "range": "A7:O7"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 1)",
+              "range": "A7:M7"
+            }
+          },
+          "prior_values": {
+            "columns": [
+              "Claim Number",
+              "Policy Number",
+              "Company Name",
+              "Claim Status",
+              "Policy Eff Date",
+              "Loss State",
+              "Umbrella Limit",
+              "Accident Date",
+              "Accident Year",
+              "ANO",
+              "DCC",
+              "Paid Loss",
+              "Reserve Change",
+              "Total Incurred",
+              "Describtion"
+            ]
+          },
+          "current_values": {
+            "columns": [
+              "Claim Number",
+              "Policy Number",
+              "Company Name",
+              "Claim Status",
+              "Policy Eff Date",
+              "Umbrella Limit",
+              "Accident Date",
+              "Accident Year",
+              "Expense",
+              "Paid Loss",
+              "Reserve Change",
+              "Total Incurred",
+              "Describtion"
+            ]
+          },
+          "deltas": {
+            "missing_material_columns": [
+              "DCC",
+              "Loss State",
+              "ANO"
+            ],
+            "added_columns": [
+              "Expense"
+            ]
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Provide Loss State and restore ANO/DCC splits (or document Expense = ANO + DCC) so geographic and expense diagnostics remain comparable year-over-year."
+    },
+    {
+      "rule_id": "CLM-F",
+      "title": "Claim description–severity mismatch (heuristic high-confidence triggers)",
+      "severity": "Medium",
+      "context": {
+        "heuristic_rules": "minor-text vs major-loss; catastrophic-text vs small-loss"
+      },
+      "grouping_key": "CLM-F|desc_severity_mismatch",
+      "instance_count": 4,
+      "delta_summary": {
+        "count": 4,
+        "types": {
+          "catastrophic_text_vs_small_loss": 3,
+          "minor_text_vs_major_loss": 1
+        }
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1--01451"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 1)",
+              "cell": "A426"
+            }
+          },
+          "current_values": {
+            "trigger": "catastrophic_text_vs_small_loss",
+            "keywords": "nuclear verdict",
+            "total_incurred": 88672.5
+          },
+          "prior_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--01472"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 1)",
+              "cell": "A442"
+            }
+          },
+          "current_values": {
+            "trigger": "minor_text_vs_major_loss",
+            "keywords": "minor",
+            "total_incurred": 3955957.34
+          },
+          "prior_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00521"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A206"
+            }
+          },
+          "current_values": {
+            "trigger": "catastrophic_text_vs_small_loss",
+            "keywords": "nuclear verdict",
+            "total_incurred": 99547.87
+          },
+          "prior_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1--00626"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A252"
+            }
+          },
+          "current_values": {
+            "trigger": "catastrophic_text_vs_small_loss",
+            "keywords": "nuclear verdict",
+            "total_incurred": 74467.89
+          },
+          "prior_values": null,
+          "deltas": null
+        }
+      ],
+      "samples_returned": 4,
+      "suggested_action": "Validate that narrative fields align to the claim numbers/amounts; mismatches can indicate mis-mapped descriptions or wrong incurred units."
+    },
+    {
+      "rule_id": "PRM-A",
+      "title": "Historical WP cell drift (Subline 1) — CA 2016 value materially restated/erroneous",
+      "severity": "High",
+      "context": {
+        "sheet": "WP by State & Segment",
+        "block": "Legacy Subline1 Historical Written Premium by State",
+        "basis": "Calendar Year WP (sheet note: CY unless stated)"
+      },
+      "grouping_key": "PRM-A|wp_state_subline1_CA_2016",
+      "instance_count": 1,
+      "delta_summary": {
+        "abs_delta": 38344887.9,
+        "pct_delta": 8.282292790716618
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "block": "Subline1",
+            "state": "CA",
+            "year": 2016
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "WP by State & Segment",
+              "cell": "C68"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "WP by State & Segment",
+              "cell": "C68"
+            }
+          },
+          "prior_values": {
+            "written_premium": 4629743.1
+          },
+          "current_values": {
+            "written_premium": 42974631.0
+          },
+          "deltas": {
+            "abs": 38344887.9,
+            "pct": 8.282292790716618
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Verify the CA-2016 cell sourcing/formula (possible mis-reference). If restated intentionally, provide rationale and ensure totals/trends are updated consistently."
+    },
+    {
+      "rule_id": "PRM-C",
+      "title": "Current projection materially below historical trend (WP by State & Segment)",
+      "severity": "High",
+      "context": {
+        "sheet": "WP by State & Segment",
+        "as_of": "2024-11-30",
+        "benchmark_years_used": [
+          2022,
+          2023
+        ],
+        "thresholds": {
+          "rel": 0.2,
+          "abs": 250000
+        }
+      },
+      "grouping_key": "PRM-C|wp_projection_below_trend",
+      "instance_count": 3,
+      "delta_summary": {
+        "blocks": 3,
+        "combined_pct": -0.48609434367922655,
+        "combined_abs": -53736947.61163967
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "block": "Combined"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "WP by State & Segment",
+              "cell": "L58"
+            }
+          },
+          "current_values": {
+            "projection_label": "Proj. 4/1/25- 3/31/26",
+            "projection_total": 56811443.47826088
+          },
+          "prior_values": null,
+          "deltas": {
+            "benchmark_years": [
+              2022,
+              2023
+            ],
+            "benchmark_avg": 110548391.08990055,
+            "abs": -53736947.61163967,
+            "pct": -0.48609434367922655
+          }
+        },
+        {
+          "entity_key": {
+            "block": "Subline1"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "WP by State & Segment",
+              "cell": "L114"
+            }
+          },
+          "current_values": {
+            "projection_label": "Proj. 4/1/25- 3/31/26",
+            "projection_total": 22927617.39130434
+          },
+          "prior_values": null,
+          "deltas": {
+            "benchmark_years": [
+              2022,
+              2023
+            ],
+            "benchmark_avg": 62512799.43818051,
+            "abs": -39585182.04687618,
+            "pct": -0.6332332322762528
+          }
+        },
+        {
+          "entity_key": {
+            "block": "Subline2"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "WP by State & Segment",
+              "cell": "G169"
+            }
+          },
+          "current_values": {
+            "projection_label": "Proj. 4/1/25- 3/31/26",
+            "projection_total": 33883826.08695652
+          },
+          "prior_values": null,
+          "deltas": {
+            "benchmark_years": [
+              2022,
+              2023
+            ],
+            "benchmark_avg": 48035591.65172,
+            "abs": -14151765.564763479,
+            "pct": -0.29460999808996313
+          }
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm whether the projection is partial-year/annualized, reflects planned portfolio shrink, or is impacted by formula/scope changes. Provide business plan and reconcile projections to in-force exposure (Limit Profile) and underwriting narrative."
+    },
+    {
+      "rule_id": "RTC-E",
+      "title": "Rate change exhibit granularity changed (New/Renewal split removed; Combined only)",
+      "severity": "Medium",
+      "context": {
+        "basis": "Rate change (%) by State & Year"
+      },
+      "grouping_key": "RTC-E|rate_granularity_removed",
+      "instance_count": 2,
+      "delta_summary": {
+        "affected_sheets": 2
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "sheet": "Rate Change (subline 1)"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Rate Change (subline 1)",
+              "range": "A8:E8"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Rate Change (subline 1)",
+              "range": "A8:C8"
+            }
+          },
+          "prior_values": {
+            "columns": [
+              "State",
+              "Year",
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          },
+          "current_values": {
+            "columns": [
+              "State",
+              "Year",
+              "Rate change (%)"
+            ]
+          },
+          "deltas": {
+            "removed_columns": [
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          }
+        },
+        {
+          "entity_key": {
+            "sheet": "Rate Change (subline 2)"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_UmbrellaXoL_2024.xlsx",
+              "sheet": "Rate Change (subline 2)",
+              "range": "A8:E8"
+            },
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Rate Change (subline 2)",
+              "range": "A8:C8"
+            }
+          },
+          "prior_values": {
+            "columns": [
+              "State",
+              "Year",
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          },
+          "current_values": {
+            "columns": [
+              "State",
+              "Year",
+              "Rate change (%)"
+            ]
+          },
+          "deltas": {
+            "removed_columns": [
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Confirm whether the rate action methodology changed. If possible, provide the prior granularity (New vs Renewal) for continuity or document why it was removed."
+    },
+    {
+      "rule_id": "ANM-E",
+      "title": "Internal coherence failure: Combined in-force premium ≠ Subline1+Subline2 (Limit Profile)",
+      "severity": "High",
+      "context": {
+        "sheet": "Limit Profile (in-force)",
+        "note": "Policy counts reconcile but premium amounts do not, suggesting broken references or stale data in the combined premium column."
+      },
+      "grouping_key": "ANM-E|limit_profile_combined_not_sum_sublines",
+      "instance_count": 6,
+      "delta_summary": {
+        "limit_bands_flagged": 6,
+        "combined_premium_sum": 64224540.489999995,
+        "sum_sublines": 128449080.97999999,
+        "difference_total": -64224540.489999995
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "limit_band": 1000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B8",
+                "subline1": "B17",
+                "subline2": "B26"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 13235749.850000001,
+            "subline1_inforce_premium": 9046920.51,
+            "subline2_inforce_premium": 17424579.19,
+            "sum_sublines": 26471499.700000003
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -13235749.850000001
+          }
+        },
+        {
+          "entity_key": {
+            "limit_band": 2000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B9",
+                "subline1": "B18",
+                "subline2": "B27"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 7231030.26,
+            "subline1_inforce_premium": 8609362.46,
+            "subline2_inforce_premium": 5852698.06,
+            "sum_sublines": 14462060.52
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -7231030.26
+          }
+        },
+        {
+          "entity_key": {
+            "limit_band": 3000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B10",
+                "subline1": "B19",
+                "subline2": "B28"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 5469959.845,
+            "subline1_inforce_premium": 6889565.21,
+            "subline2_inforce_premium": 4050354.48,
+            "sum_sublines": 10939919.69
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -5469959.845
+          }
+        },
+        {
+          "entity_key": {
+            "limit_band": 4000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B11",
+                "subline1": "B20",
+                "subline2": "B29"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 5325024.225,
+            "subline1_inforce_premium": 5207147.44,
+            "subline2_inforce_premium": 5442901.01,
+            "sum_sublines": 10650048.45
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -5325024.225
+          }
+        },
+        {
+          "entity_key": {
+            "limit_band": 5000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B12",
+                "subline1": "B21",
+                "subline2": "B30"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 19665257.08,
+            "subline1_inforce_premium": 31024414.43,
+            "subline2_inforce_premium": 8306099.73,
+            "sum_sublines": 39330514.16
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -19665257.08
+          }
+        },
+        {
+          "entity_key": {
+            "limit_band": 10000000
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_UmbrellaXoL_2025.xlsx",
+              "sheet": "Limit Profile (in-force)",
+              "cells": {
+                "combined": "B13",
+                "subline1": "B22",
+                "subline2": "B31"
+              }
+            }
+          },
+          "current_values": {
+            "combined_inforce_premium": 13297519.23,
+            "subline1_inforce_premium": 12975150.94,
+            "subline2_inforce_premium": 13619887.52,
+            "sum_sublines": 26595038.46
+          },
+          "prior_values": null,
+          "deltas": {
+            "combined_minus_sum_sublines": -13297519.23
+          }
+        }
+      ],
+      "samples_returned": 6,
+      "suggested_action": "Rebuild the combined in-force premium column off the subline blocks (or provide a definition explaining why it should not equal the sum). Verify formulas/references in the combined premium cells."
+    }
+  ]
+}

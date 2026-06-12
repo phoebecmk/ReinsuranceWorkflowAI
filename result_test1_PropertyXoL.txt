@@ -1,0 +1,2802 @@
+{
+  "meta": {
+    "prior_workbook": "test1_PropertyXoL_2024.xlsx",
+    "current_workbook": "test1_PropertyXoL_2025.xlsx",
+    "run_time_utc": "2026-03-19T04:58:36Z",
+    "comparability_mode": "strict",
+    "tolerances": {
+      "abs": 5000.0,
+      "rel": 0.01,
+      "rate_pp": 2.0
+    },
+    "schema_profiles": {
+      "prior": {
+        "present_tabs": [
+          "Email",
+          "Premium Information",
+          "Premium Projection",
+          "Limit Profile (Commercial)",
+          "Limit Profile (Personal)",
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)",
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)",
+          "Rate Change"
+        ],
+        "claim_tabs": [
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)"
+        ],
+        "policy_tabs": [
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)"
+        ],
+        "triangle_tabs": []
+      },
+      "current": {
+        "present_tabs": [
+          "Email",
+          "Premium Information",
+          "Premium Projection",
+          "Limit Profile (Commercial)",
+          "Limit Profile (Personal)",
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)",
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)",
+          "Rate Change"
+        ],
+        "claim_tabs": [
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)"
+        ],
+        "policy_tabs": [
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)"
+        ],
+        "triangle_tabs": []
+      }
+    },
+    "notable_basis_notes": {
+      "claims_asof": {
+        "prior": "2023-09-30",
+        "current": "2024-09-30"
+      },
+      "claims_ay_windows": {
+        "prior": "2019-2023",
+        "current": "2020-2024",
+        "overlap": "2020-2023"
+      }
+    },
+    "run_status": "complete",
+    "skipped_checks": [
+      {
+        "tab": "Limit Profile (Commercial)",
+        "rule_id": "EXP-C",
+        "reason": "Distribution table parsing not required once exposure listing drift quantified; not checked for % sums."
+      },
+      {
+        "tab": "Limit Profile (Personal)",
+        "rule_id": "EXP-C",
+        "reason": "Same as above."
+      },
+      {
+        "tab": "Premium Projection",
+        "rule_id": "PRM-C/PRM-B",
+        "reason": "No explicit forward projection period identified beyond historical back-test columns; only historical drift checks performed."
+      }
+    ]
+  },
+  "issues": [
+    {
+      "rule_id": "CLM-B",
+      "title": "Missing large claims vs prior (overlap window)",
+      "severity": "High",
+      "context": "Claim (Cat Commercial); AY overlap 2020-2023",
+      "grouping_key": "CLM-B::Claim (Cat Commercial); AY overlap 2020-2023",
+      "instance_count": 15,
+      "delta_summary": {
+        "missing_count": 15,
+        "prior_gross_incurred_sum": 98505469.72,
+        "prior_gross_incurred_min": 3158764.17,
+        "prior_gross_incurred_max": 13545239.46
+      },
+      "instances": [
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1113",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2020,
+            "gross_incurred_loss": 4389957.29
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A34"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1143",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2020,
+            "gross_incurred_loss": 4166745.11
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A36"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1152",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2020,
+            "gross_incurred_loss": 12965049.16
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A38"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1195",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2020,
+            "gross_incurred_loss": 3158764.17
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A43"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1241",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 3404731.05
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A49"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1242",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2020,
+            "gross_incurred_loss": 11393739.38
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A50"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1271",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 12818314.89
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A55"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1275",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 5660900.12
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A56"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1342",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 3773305.12
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A68"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1362",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2022,
+            "gross_incurred_loss": 4445179.05
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A70"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1363",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 3373406.2
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A71"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1404",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 7727861.86
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A76"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1454",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2022,
+            "gross_incurred_loss": 4041031.81
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A85"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1461",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2021,
+            "gross_incurred_loss": 3641245.05
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A86"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1660",
+          "not_found": "current",
+          "prior_values": {
+            "AY": 2023,
+            "gross_incurred_loss": 13545239.46
+          },
+          "current_values": null,
+          "delta": null,
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A108"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Commercial)",
+              "cell": null
+            }
+          }
+        }
+      ],
+      "samples_returned": 15,
+      "suggested_action": "Confirm whether these CAT commercial claims remain in-scope; if yes, add back / explain reclassification or treaty movement."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Arithmetic/logic errors (Gross Incurred Loss \u2260 Paid+Outstanding)",
+      "severity": "Critical",
+      "context": "Claim (Non-Cat Commercial); as-of 2024-09-30; tol abs=5000.0, rel=0.01",
+      "grouping_key": "CLM-A::Claim (Non-Cat Commercial); as-of 2024-09-30; tol abs=5000.0, rel=0.01",
+      "instance_count": 16,
+      "delta_summary": {
+        "count": 16,
+        "inc_minus_components_min": 5607.050000000003,
+        "inc_minus_components_max": 33958.54000000004,
+        "inc_minus_components_median": 9367.055000000008
+      },
+      "instances": [
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1799",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 96560.95,
+            "outstanding_loss": 22074.09,
+            "gross_incurred_loss": 124542.49
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 5907.450000000012
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J395",
+                "outstanding_loss": "K395",
+                "gross_incurred_loss": "L395"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1810",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 369965.12,
+            "outstanding_loss": 123758.49,
+            "gross_incurred_loss": 527682.15
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 33958.54000000004
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J398",
+                "outstanding_loss": "K398",
+                "gross_incurred_loss": "L398"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1811",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 217266.26,
+            "outstanding_loss": 0.0,
+            "gross_incurred_loss": 236384.07
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 19117.809999999998
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J399",
+                "outstanding_loss": "K399",
+                "gross_incurred_loss": "L399"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1812",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 166532.62,
+            "outstanding_loss": 22909.5,
+            "gross_incurred_loss": 198464.87
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 9022.75
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J400",
+                "outstanding_loss": "K400",
+                "gross_incurred_loss": "L400"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1815",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 238581.39,
+            "outstanding_loss": 104252.38,
+            "gross_incurred_loss": 362216.86
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 19383.089999999967
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J401",
+                "outstanding_loss": "K401",
+                "gross_incurred_loss": "L401"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1819",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 58984.79,
+            "outstanding_loss": 42625.25,
+            "gross_incurred_loss": 109183.31
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 7573.2699999999895
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J403",
+                "outstanding_loss": "K403",
+                "gross_incurred_loss": "L403"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1827",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 154405.5,
+            "outstanding_loss": 173919.08,
+            "gross_incurred_loss": 335106.67
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 6782.090000000026
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J406",
+                "outstanding_loss": "K406",
+                "gross_incurred_loss": "L406"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1828",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 376198.64,
+            "outstanding_loss": 190184.53,
+            "gross_incurred_loss": 585065.94
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 18682.769999999902
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J407",
+                "outstanding_loss": "K407",
+                "gross_incurred_loss": "L407"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1830",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 520745.95,
+            "outstanding_loss": 143806.42,
+            "gross_incurred_loss": 671602.35
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 7049.979999999981
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J408",
+                "outstanding_loss": "K408",
+                "gross_incurred_loss": "L408"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1832",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 23433.34,
+            "outstanding_loss": 229953.06,
+            "gross_incurred_loss": 269050.29
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 15663.889999999985
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J409",
+                "outstanding_loss": "K409",
+                "gross_incurred_loss": "L409"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1833",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 0.0,
+            "outstanding_loss": 220010.09,
+            "gross_incurred_loss": 230895.41
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 10885.320000000007
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J410",
+                "outstanding_loss": "K410",
+                "gross_incurred_loss": "L410"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1834",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 33709.23,
+            "outstanding_loss": 71397.18,
+            "gross_incurred_loss": 110713.46
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 5607.050000000003
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J411",
+                "outstanding_loss": "K411",
+                "gross_incurred_loss": "L411"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1835",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 80942.36,
+            "outstanding_loss": 140307.43,
+            "gross_incurred_loss": 230961.15
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 9711.360000000015
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J412",
+                "outstanding_loss": "K412",
+                "gross_incurred_loss": "L412"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1840",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 0.0,
+            "outstanding_loss": 288092.4,
+            "gross_incurred_loss": 305992.91
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 17900.50999999995
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J415",
+                "outstanding_loss": "K415",
+                "gross_incurred_loss": "L415"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1841",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 102707.04,
+            "outstanding_loss": 151180.66,
+            "gross_incurred_loss": 259553.95
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 5666.25
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J416",
+                "outstanding_loss": "K416",
+                "gross_incurred_loss": "L416"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1848",
+          "status": "arith_identity_failed",
+          "prior_values": null,
+          "current_values": {
+            "paid_loss": 0.0,
+            "outstanding_loss": 215698.57,
+            "gross_incurred_loss": 221741.75
+          },
+          "delta": {
+            "inc_minus_paid_plus_out": 6043.179999999993
+          },
+          "where": {
+            "prior": null,
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J419",
+                "outstanding_loss": "K419",
+                "gross_incurred_loss": "L419"
+              }
+            }
+          }
+        }
+      ],
+      "samples_returned": 16,
+      "suggested_action": "Fix Gross Incurred Loss or components so identity holds, or document additional components included in Gross Incurred Loss."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Claim attribute drift for stable/closed claims",
+      "severity": "High",
+      "context": "Closed claims in prior; compare Risk Location and Policy Limit",
+      "grouping_key": "CLM-G::Closed claims in prior; compare Risk Location and Policy Limit",
+      "instance_count": 4,
+      "delta_summary": {
+        "count": 4
+      },
+      "instances": [
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1300",
+          "status": "closed_claim_attribute_drift",
+          "prior_values": {
+            "Risk Location": "CA",
+            "Policy Limit": "5000000"
+          },
+          "current_values": {
+            "Risk Location": "NA",
+            "Policy Limit": "500000"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 205,
+              "cells": {
+                "Risk Location": "D205",
+                "Policy Limit": "E205"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 124,
+              "cells": {
+                "Risk Location": "D124",
+                "Policy Limit": "E124"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1305",
+          "status": "closed_claim_attribute_drift",
+          "prior_values": {
+            "Risk Location": "CA",
+            "Policy Limit": "2000000"
+          },
+          "current_values": {
+            "Risk Location": "NA",
+            "Policy Limit": "200000"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 208,
+              "cells": {
+                "Risk Location": "D208",
+                "Policy Limit": "E208"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 127,
+              "cells": {
+                "Risk Location": "D127",
+                "Policy Limit": "E127"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1302",
+          "status": "closed_claim_attribute_drift",
+          "prior_values": {
+            "Risk Location": "IL",
+            "Policy Limit": "10000000"
+          },
+          "current_values": {
+            "Risk Location": "NA",
+            "Policy Limit": "1000000"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 206,
+              "cells": {
+                "Risk Location": "D206",
+                "Policy Limit": "E206"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 125,
+              "cells": {
+                "Risk Location": "D125",
+                "Policy Limit": "E125"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C1-1306",
+          "status": "closed_claim_attribute_drift",
+          "prior_values": {
+            "Risk Location": "CA",
+            "Policy Limit": "2000000"
+          },
+          "current_values": {
+            "Risk Location": "NA",
+            "Policy Limit": "200000"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 209,
+              "cells": {
+                "Risk Location": "D209",
+                "Policy Limit": "E209"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 128,
+              "cells": {
+                "Risk Location": "D128",
+                "Policy Limit": "E128"
+              }
+            }
+          }
+        }
+      ],
+      "samples_returned": 4,
+      "suggested_action": "Validate claim key linkage and confirm correct Risk Location / Policy Limit; document endorsements if limits truly changed."
+    },
+    {
+      "rule_id": "CLM-D",
+      "title": "Abnormal development (paid/incurred dropped materially YoY)",
+      "severity": "High",
+      "context": "Matched claims; paid/incurred drops >50% from prior to current",
+      "grouping_key": "CLM-D::Matched claims; paid/incurred drops >50% from prior to current",
+      "instance_count": 4,
+      "delta_summary": {
+        "count": 4
+      },
+      "instances": [
+        {
+          "entity_type": "claim",
+          "claim_id": "C2-0547",
+          "field": "Paid Loss",
+          "pattern": "drop_over_50pct",
+          "prior_values": {
+            "Paid Loss": 333285.22
+          },
+          "current_values": {
+            "Paid Loss": 79471.53
+          },
+          "delta": {
+            "abs": -253813.68999999997,
+            "rel": -0.7615509922702243
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J139"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J97"
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C2-0547",
+          "field": "Gross Incurred Loss",
+          "pattern": "drop_over_50pct",
+          "prior_values": {
+            "Gross Incurred Loss": 540046.12
+          },
+          "current_values": {
+            "Gross Incurred Loss": 95249.7
+          },
+          "delta": {
+            "abs": -444796.42,
+            "rel": -0.8236267302503719
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "L139"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "L97"
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C2-0559",
+          "field": "Paid Loss",
+          "pattern": "drop_over_50pct",
+          "prior_values": {
+            "Paid Loss": 990213.34
+          },
+          "current_values": {
+            "Paid Loss": 226801.0
+          },
+          "delta": {
+            "abs": -763412.34,
+            "rel": -0.7709574383233415
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J150"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J108"
+            }
+          }
+        },
+        {
+          "entity_type": "claim",
+          "claim_id": "C2-0559",
+          "field": "Gross Incurred Loss",
+          "pattern": "drop_over_50pct",
+          "prior_values": {
+            "Gross Incurred Loss": 1010759.57
+          },
+          "current_values": {
+            "Gross Incurred Loss": 226801.0
+          },
+          "delta": {
+            "abs": -783958.57,
+            "rel": -0.7756133043588199
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "L150"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "L108"
+            }
+          }
+        }
+      ],
+      "samples_returned": 4,
+      "suggested_action": "Paid/incurred typically should not drop with a later as-of; confirm reversals/recoveries or ID mapping issues."
+    },
+    {
+      "rule_id": "CLM-F",
+      "title": "Description\u2013severity mismatch (heuristic)",
+      "severity": "Medium",
+      "context": "Minor-text vs multi-million incurred",
+      "grouping_key": "CLM-F::Minor-text vs multi-million incurred",
+      "instance_count": 1,
+      "delta_summary": {
+        "count": 1
+      },
+      "instances": [
+        {
+          "entity_type": "claim",
+          "claim_id": "C2-0737",
+          "pattern": "minor_text_major_loss",
+          "current_values": {
+            "gross_incurred_loss": 7446657.96,
+            "trigger": "Minor"
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Claim (Cat Personal)",
+              "cells": {
+                "gross_incurred_loss": "L77",
+                "description": "M77"
+              }
+            }
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Verify description matches the claim and add severity narrative or correct mapping."
+    },
+    {
+      "rule_id": "EXP-A",
+      "title": "Obvious exposure-row errors (Limit \u2264 0)",
+      "severity": "Critical",
+      "context": "Exposure listing row-level validation",
+      "grouping_key": "EXP-A::Exposure listing row-level validation",
+      "instance_count": 3,
+      "delta_summary": {
+        "count": 3
+      },
+      "instances": [
+        {
+          "entity_type": "policy",
+          "policy_id": "P1-233398",
+          "status": "Limit<=0",
+          "current_values": {
+            "limit": 0.0
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K294"
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "policy_id": "P1-242815",
+          "status": "Limit<=0",
+          "current_values": {
+            "limit": 0.0
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K2740"
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "policy_id": "P1-243036",
+          "status": "Limit<=0",
+          "current_values": {
+            "limit": 0.0
+          },
+          "where": {
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K2895"
+            }
+          }
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Correct Limit values (should be >0) or remove placeholder rows."
+    },
+    {
+      "rule_id": "EXP-C",
+      "title": "Portfolio composition drift (policy count & WP totals shift)",
+      "severity": "High",
+      "context": "Exposure listings (Commercial vs Personal)",
+      "grouping_key": "EXP-C::Exposure listings (Commercial vs Personal)",
+      "instance_count": 2,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_type": "portfolio_segment",
+          "segment": "Exposure Listing (Commercial)",
+          "prior_values": {
+            "count": 3903,
+            "wp_sum": 189579554.81,
+            "limit_sum": 16992500000.0,
+            "wp_median": 37482.99,
+            "limit_median": 4000000.0
+          },
+          "current_values": {
+            "count": 2906,
+            "wp_sum": 142841790.64999998,
+            "limit_sum": 12514500000.0,
+            "wp_median": 36809.885,
+            "limit_median": 4000000.0
+          },
+          "delta": {
+            "count_change": -997,
+            "count_rel": -0.25544452984883426,
+            "wp_sum_change": -46737764.160000026,
+            "wp_sum_rel": -0.24653377948292707
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "range": "A13:K22310"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "range": "A13:K21101"
+            }
+          }
+        },
+        {
+          "entity_type": "portfolio_segment",
+          "segment": "Exposure Listing (Personal)",
+          "prior_values": {
+            "count": 3249,
+            "wp_sum": 126055550.36999999,
+            "limit_sum": 11109500000.0,
+            "wp_median": 29865.77,
+            "limit_median": 3000000.0
+          },
+          "current_values": {
+            "count": 2461,
+            "wp_sum": 100818272.71,
+            "limit_sum": 8421500000.0,
+            "wp_median": 31533.09,
+            "limit_median": 3000000.0
+          },
+          "delta": {
+            "count_change": -788,
+            "count_rel": -0.2425361649738381,
+            "wp_sum_change": -25237277.659999996,
+            "wp_sum_rel": -0.2002075877335285
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "range": "A13:K22310"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "range": "A13:K21251"
+            }
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Request portfolio bridge and confirm scope consistency across exhibits."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top policies mostly not found (Commercial)",
+      "severity": "High",
+      "context": "Top 25 by WP and Limit (union); match by Insured ID then Policy ID",
+      "grouping_key": "EXP-E::Top 25 by WP and Limit (union); match by Insured ID then Policy ID",
+      "instance_count": 26,
+      "delta_summary": {
+        "topN": 25,
+        "not_found": 26
+      },
+      "instances": [
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230303",
+          "policy_id": "P1-231232",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 171013.51,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2150
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-160104",
+          "policy_id": "P1-230845",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170752.49,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1763
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-140191",
+          "policy_id": "P1-231533",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170617.75,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2451
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230723",
+          "policy_id": "P1-232889",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170498.76,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3807
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-190098",
+          "policy_id": "P1-231270",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170218.83,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2188
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-130029",
+          "policy_id": "P1-230242",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170126.5,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1160
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230209",
+          "policy_id": "P1-230854",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170115.5,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1772
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-220312",
+          "policy_id": "P1-232546",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 170018.12,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3464
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-200733",
+          "policy_id": "P1-232857",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 168894.34,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3775
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-170027",
+          "policy_id": "P1-230153",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 168699.91,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1071
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-220140",
+          "policy_id": "P1-231192",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 168676.48,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2110
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-200137",
+          "policy_id": "P1-230533",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 168450.38,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1451
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-210391",
+          "policy_id": "P1-232837",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 168167.81,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3755
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230008",
+          "policy_id": "P1-230051",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167757.45,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 969
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230695",
+          "policy_id": "P1-232791",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167572.12,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3709
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-130250",
+          "policy_id": "P1-232336",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167472.85,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3254
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-220215",
+          "policy_id": "P1-231838",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167161.7,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2756
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-230378",
+          "policy_id": "P1-231520",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167143.54,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2438
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-220370",
+          "policy_id": "P1-222656",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 153640.72,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 22
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-200767",
+          "policy_id": "P1-222666",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 105464.44,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 32
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-180431",
+          "policy_id": "P1-222718",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 150865.41,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 84
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-220376",
+          "policy_id": "P1-222727",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 95056.23,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 93
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-160376",
+          "policy_id": "P1-222733",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 110177.78,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 99
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-170696",
+          "policy_id": "P1-222734",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 112615.87,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 100
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-120384",
+          "policy_id": "P1-222735",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 112457.81,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 101
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L1-210433",
+          "policy_id": "P1-222748",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 97978.84,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 114
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Commercial)",
+              "row": null
+            }
+          }
+        }
+      ],
+      "samples_returned": 26,
+      "suggested_action": "Validate ID mapping; if true exit/move, document explicitly and reconcile premium/claims impact."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top policies renewal continuity & attribute drift (Personal)",
+      "severity": "High",
+      "context": "Top 25 by WP and Limit (union); match by Insured ID then Policy ID",
+      "grouping_key": "EXP-E::Top 25 by WP and Limit (union); match by Insured ID then Policy ID",
+      "instance_count": 14,
+      "delta_summary": {
+        "topN": 25,
+        "instances": 14,
+        "not_found": 10
+      },
+      "instances": [
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-210044",
+          "prior_policy_id": "P2-230413",
+          "current_policy_id": "P2-240451",
+          "status": "renewal_attribute_drift",
+          "issues": [
+            "premium_limit_inconsistent",
+            "renewed_to_new"
+          ],
+          "prior_values": {
+            "written_premium": 171688.69,
+            "limit": 10000000.0,
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 326488.86,
+            "limit": 1000000.0,
+            "new_renewed": "New"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J1232",
+                "limit": "K1232",
+                "new_renewed": "F1232"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J908",
+                "limit": "K908",
+                "new_renewed": "F908"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-200464",
+          "prior_policy_id": "P2-232261",
+          "current_policy_id": "P2-242518",
+          "status": "renewal_attribute_drift",
+          "issues": [
+            "renewed_to_new"
+          ],
+          "prior_values": {
+            "written_premium": 168896.03,
+            "limit": 10000000.0,
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 181185.04,
+            "limit": 10000000.0,
+            "new_renewed": "New"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J3080",
+                "limit": "K3080",
+                "new_renewed": "F3080"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J2338",
+                "limit": "K2338",
+                "new_renewed": "F2338"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-230357",
+          "policy_id": "P2-232039",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 167003.2,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 2858
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-200255",
+          "prior_policy_id": "P2-231319",
+          "current_policy_id": "P2-241467",
+          "status": "renewal_attribute_drift",
+          "issues": [
+            "premium_limit_inconsistent"
+          ],
+          "prior_values": {
+            "written_premium": 166484.91,
+            "limit": 10000000.0,
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 395377.82,
+            "limit": 2000000.0,
+            "new_renewed": "Renewed"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J2138",
+                "limit": "K2138",
+                "new_renewed": "F2138"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J1614",
+                "limit": "K1614",
+                "new_renewed": "F1614"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-230051",
+          "policy_id": "P2-230343",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 165194.84,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 1162
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-200489",
+          "prior_policy_id": "P2-232355",
+          "current_policy_id": "P2-242632",
+          "status": "renewal_attribute_drift",
+          "issues": [
+            "premium_limit_inconsistent",
+            "renewed_to_new"
+          ],
+          "prior_values": {
+            "written_premium": 162467.64,
+            "limit": 10000000.0,
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 300705.01,
+            "limit": 2500000.0,
+            "new_renewed": "New"
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J3174",
+                "limit": "K3174",
+                "new_renewed": "F3174"
+              }
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "cells": {
+                "written_premium": "J2413",
+                "limit": "K2413",
+                "new_renewed": "F2413"
+              }
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-150348",
+          "policy_id": "P2-222427",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 129085.98,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 42
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-220543",
+          "policy_id": "P2-222486",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 104502.15,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 101
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-180515",
+          "policy_id": "P2-222548",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 127773.79,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 163
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-160689",
+          "policy_id": "P2-222589",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 134614.29,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 204
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-200562",
+          "policy_id": "P2-222606",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 128247.45,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 221
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-190414",
+          "policy_id": "P2-222622",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 112700.44,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 237
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-200567",
+          "policy_id": "P2-222637",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 125290.16,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 252
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        },
+        {
+          "entity_type": "policy",
+          "insured_id": "L2-150380",
+          "policy_id": "P2-222638",
+          "status": "not_found_in_current_topN",
+          "prior_values": {
+            "written_premium": 116661.1,
+            "limit": 10000000.0
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": 253
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Exposure Listing (Personal)",
+              "row": null
+            }
+          }
+        }
+      ],
+      "samples_returned": 14,
+      "suggested_action": "Confirm non-renewals vs ID drift; validate Renewed/New labels and premium-vs-limit movement on matched accounts."
+    },
+    {
+      "rule_id": "PRM-A",
+      "title": "Development inconsistencies (historical premium reduced YoY)",
+      "severity": "High",
+      "context": "Premium Information; Personal Property block; State\u00d7Year cells (2010\u20132022 overlap)",
+      "grouping_key": "PRM-A::Premium Information; Personal Property block; State\u00d7Year cells (2010\u20132022 overlap)",
+      "instance_count": 16,
+      "delta_summary": {
+        "count": 16,
+        "abs_change_min": -1249635.0966366604,
+        "abs_change_max": -106727.24655632395
+      },
+      "instances": [
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "CA",
+          "year": 2011,
+          "prior_values": {
+            "GNEPI": 2465774.68
+          },
+          "current_values": {
+            "GNEPI": 2351547.1288291146
+          },
+          "delta": {
+            "abs": -114227.55117088556,
+            "rel": -0.046325218641179965
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F19"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F19"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "CA",
+          "year": 2012,
+          "prior_values": {
+            "GNEPI": 3342898.83
+          },
+          "current_values": {
+            "GNEPI": 3052862.8909654804
+          },
+          "delta": {
+            "abs": -290035.9390345197,
+            "rel": -0.08676180578115782
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "G19"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "G19"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "CA",
+          "year": 2013,
+          "prior_values": {
+            "GNEPI": 4447589.83
+          },
+          "current_values": {
+            "GNEPI": 4301219.877187889
+          },
+          "delta": {
+            "abs": -146369.952812111,
+            "rel": -0.03290994862539089
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H19"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H19"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "CA",
+          "year": 2014,
+          "prior_values": {
+            "GNEPI": 6758868.47
+          },
+          "current_values": {
+            "GNEPI": 6227373.42097749
+          },
+          "delta": {
+            "abs": -531495.0490225097,
+            "rel": -0.07863669065045584
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I19"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I19"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "CA",
+          "year": 2015,
+          "prior_values": {
+            "GNEPI": 8455270.78
+          },
+          "current_values": {
+            "GNEPI": 7766690.336099846
+          },
+          "delta": {
+            "abs": -688580.443900153,
+            "rel": -0.08143801207749767
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J19"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J19"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "FL",
+          "year": 2010,
+          "prior_values": {
+            "GNEPI": 1944608.07
+          },
+          "current_values": {
+            "GNEPI": 1801618.5742555761
+          },
+          "delta": {
+            "abs": -142989.49574442394,
+            "rel": -0.07353126727712486
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "E20"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "E20"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "FL",
+          "year": 2011,
+          "prior_values": {
+            "GNEPI": 2346736.0
+          },
+          "current_values": {
+            "GNEPI": 2240008.753443676
+          },
+          "delta": {
+            "abs": -106727.24655632395,
+            "rel": -0.04547901705020247
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F20"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F20"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "FL",
+          "year": 2013,
+          "prior_values": {
+            "GNEPI": 3779697.49
+          },
+          "current_values": {
+            "GNEPI": 3533289.744390707
+          },
+          "delta": {
+            "abs": -246407.74560929323,
+            "rel": -0.06519245158143416
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H20"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H20"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "FL",
+          "year": 2014,
+          "prior_values": {
+            "GNEPI": 5845371.24
+          },
+          "current_values": {
+            "GNEPI": 5650778.9988871785
+          },
+          "delta": {
+            "abs": -194592.24111282174,
+            "rel": -0.03328997135053166
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I20"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I20"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "FL",
+          "year": 2015,
+          "prior_values": {
+            "GNEPI": 8214762.14
+          },
+          "current_values": {
+            "GNEPI": 7653707.48726349
+          },
+          "delta": {
+            "abs": -561054.6527365092,
+            "rel": -0.06829834427031983
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J20"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J20"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2010,
+          "prior_values": {
+            "GNEPI": 6525276.19
+          },
+          "current_values": {
+            "GNEPI": 6374218.696258462
+          },
+          "delta": {
+            "abs": -151057.49374153838,
+            "rel": -0.02314959387819236
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "E24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "E24"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2011,
+          "prior_values": {
+            "GNEPI": 8102020.27
+          },
+          "current_values": {
+            "GNEPI": 7881065.472272791
+          },
+          "delta": {
+            "abs": -220954.79772720858,
+            "rel": -0.02727156812299713
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "F24"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2012,
+          "prior_values": {
+            "GNEPI": 11392260.77
+          },
+          "current_values": {
+            "GNEPI": 11098730.21265438
+          },
+          "delta": {
+            "abs": -293530.5573456194,
+            "rel": -0.025765786376536697
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "G24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "G24"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2013,
+          "prior_values": {
+            "GNEPI": 14473277.190000001
+          },
+          "current_values": {
+            "GNEPI": 14080499.491578598
+          },
+          "delta": {
+            "abs": -392777.69842140377,
+            "rel": -0.027138131417311973
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "H24"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2014,
+          "prior_values": {
+            "GNEPI": 22155598.0
+          },
+          "current_values": {
+            "GNEPI": 21429510.70986467
+          },
+          "delta": {
+            "abs": -726087.2901353315,
+            "rel": -0.032772182007244015
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "I24"
+            }
+          }
+        },
+        {
+          "entity_type": "premium_cell",
+          "block": "pers",
+          "state": "LoB Total",
+          "year": 2015,
+          "prior_values": {
+            "GNEPI": 29262255.9
+          },
+          "current_values": {
+            "GNEPI": 28012620.803363338
+          },
+          "delta": {
+            "abs": -1249635.0966366604,
+            "rel": -0.042704673929006974
+          },
+          "where": {
+            "prior": {
+              "workbook": "test1_PropertyXoL_2024.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J24"
+            },
+            "current": {
+              "workbook": "test1_PropertyXoL_2025.xlsx",
+              "sheet": "Premium Information",
+              "cell": "J24"
+            }
+          }
+        }
+      ],
+      "samples_returned": 16,
+      "suggested_action": "Confirm restatement vs error; provide bridge or correct historical cells to match prior-year submission."
+    }
+  ]
+}

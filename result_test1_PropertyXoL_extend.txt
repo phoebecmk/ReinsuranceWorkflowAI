@@ -1,0 +1,5391 @@
+{
+  "meta": {
+    "prior_workbook": "test1_PropertyXoL_2024.xlsx",
+    "current_workbook": "test1_PropertyXoL_2025.xlsx",
+    "run_time_utc": "2026-03-19T05:38:40Z",
+    "comparability_mode": "strict",
+    "tolerances": {
+      "abs_usd": 5000.0,
+      "rel": 0.01,
+      "rate_pp": 2.0,
+      "premium_proj_vs_actual": {
+        "abs_usd": 250000.0,
+        "rel": 0.2
+      },
+      "rate_proj_vs_actual_pp": 3.0
+    },
+    "schema_profiles": {
+      "prior": {
+        "present_tabs": [
+          "Email",
+          "Premium Information",
+          "Premium Projection",
+          "Limit Profile (Commercial)",
+          "Limit Profile (Personal)",
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)",
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)",
+          "Rate Change"
+        ],
+        "triangle_inventory": []
+      },
+      "current": {
+        "present_tabs": [
+          "Email",
+          "Premium Information",
+          "Premium Projection",
+          "Limit Profile (Commercial)",
+          "Limit Profile (Personal)",
+          "Exposure Listing (Commercial)",
+          "Exposure Listing (Personal)",
+          "Claim (Non-Cat Commercial)",
+          "Claim (Cat Commercial)",
+          "Claim (Non-Cat Personal)",
+          "Claim (Cat Personal)",
+          "Rate Change"
+        ],
+        "triangle_inventory": []
+      }
+    },
+    "limitations": [
+      "No loss triangle tabs detected in either workbook; TRI-A/B/C/D not applicable.",
+      "Premium exhibits are Gross Net Earned Premium Income (GNEPI) while exposure listing is written premium; no clear earned-vs-written bridge provided, so PRM-D within-file reconciliation could not be performed on a like-for-like basis."
+    ],
+    "run_status": "complete",
+    "skipped_checks": [
+      {
+        "rule_family": "TRI-*",
+        "reason": "No triangle tabs present."
+      },
+      {
+        "rule_id": "PRM-D",
+        "reason": "No like-for-like premium summary for written premium or earned premium by the same basis as the exposure listing; definitions ambiguous."
+      }
+    ]
+  },
+  "issues": [
+    {
+      "rule_id": "OTH-B",
+      "title": "Reporting policy changed (threshold/window)",
+      "severity": "Medium",
+      "context": "Claim (Non-Cat Commercial): large-claim note changed",
+      "grouping_key": "OTH-B|Claim (Non-Cat Commercial)|note_change",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": null,
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cell": "A10"
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cell": "A10"
+            }
+          },
+          "prior_values": {
+            "note": "Notes: gross incurred losses greater than $50000 excluding large catastrophe (from AY 2019 to 2023); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 50000.0,
+            "window": [
+              2019,
+              2023
+            ]
+          },
+          "current_values": {
+            "note": "Notes: gross incurred losses greater than $50000 excluding large catastrophe (from AY 2020 to 2024); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 50000.0,
+            "window": [
+              2020,
+              2024
+            ]
+          },
+          "deltas": {
+            "changes": {
+              "window": [
+                [
+                  2019,
+                  2023
+                ],
+                [
+                  2020,
+                  2024
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm intended rolling window/threshold and ensure all exhibits use the same scope."
+    },
+    {
+      "rule_id": "OTH-B",
+      "title": "Claim listing includes losses below stated reporting threshold",
+      "severity": "Medium",
+      "context": "Claim (Non-Cat Commercial): note says incurred > $50,000",
+      "grouping_key": "OTH-B|Claim (Non-Cat Commercial)|below_threshold_included|prior",
+      "instance_count": 2,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1-1641"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cell": "L398"
+            }
+          },
+          "prior_values": {
+            "inc_loss": 40877.27,
+            "threshold": 50000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1653"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cell": "L406"
+            }
+          },
+          "prior_values": {
+            "inc_loss": 34883.43,
+            "threshold": 50000.0
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Align listing content with stated threshold or update the note."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Claim row arithmetic/logic errors",
+      "severity": "Critical",
+      "context": "Claim (Non-Cat Commercial): Gross Incurred Loss vs Paid+Outstanding; tolerance=max($5k,1%)",
+      "grouping_key": "CLM-A|Claim (Non-Cat Commercial)|inc=paid+os",
+      "instance_count": 16,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1-1799"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J395",
+                "os_loss": "K395",
+                "inc_loss": "L395"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 96560.95,
+            "os_loss": 22074.09,
+            "inc_loss": 124542.49
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 5907.450000000012,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1810"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J398",
+                "os_loss": "K398",
+                "inc_loss": "L398"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 369965.12,
+            "os_loss": 123758.49,
+            "inc_loss": 527682.15
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 33958.54000000004,
+            "tolerance_used": 5276.8215
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1811"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J399",
+                "os_loss": "K399",
+                "inc_loss": "L399"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 217266.26,
+            "os_loss": 0,
+            "inc_loss": 236384.07
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 19117.809999999998,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1812"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J400",
+                "os_loss": "K400",
+                "inc_loss": "L400"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 166532.62,
+            "os_loss": 22909.5,
+            "inc_loss": 198464.87
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 9022.75,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1815"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J401",
+                "os_loss": "K401",
+                "inc_loss": "L401"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 238581.39,
+            "os_loss": 104252.38,
+            "inc_loss": 362216.86
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 19383.089999999967,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1819"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J403",
+                "os_loss": "K403",
+                "inc_loss": "L403"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 58984.79,
+            "os_loss": 42625.25,
+            "inc_loss": 109183.31
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 7573.2699999999895,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1827"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J406",
+                "os_loss": "K406",
+                "inc_loss": "L406"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 154405.5,
+            "os_loss": 173919.08,
+            "inc_loss": 335106.67
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 6782.090000000026,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1828"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J407",
+                "os_loss": "K407",
+                "inc_loss": "L407"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 376198.64,
+            "os_loss": 190184.53,
+            "inc_loss": 585065.94
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 18682.769999999902,
+            "tolerance_used": 5850.6594
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1830"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J408",
+                "os_loss": "K408",
+                "inc_loss": "L408"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 520745.95,
+            "os_loss": 143806.42,
+            "inc_loss": 671602.35
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 7049.979999999981,
+            "tolerance_used": 6716.0235
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1832"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J409",
+                "os_loss": "K409",
+                "inc_loss": "L409"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 23433.34,
+            "os_loss": 229953.06,
+            "inc_loss": 269050.29
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 15663.889999999985,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1833"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J410",
+                "os_loss": "K410",
+                "inc_loss": "L410"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 0,
+            "os_loss": 220010.09,
+            "inc_loss": 230895.41
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 10885.320000000007,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1834"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J411",
+                "os_loss": "K411",
+                "inc_loss": "L411"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 33709.23,
+            "os_loss": 71397.18,
+            "inc_loss": 110713.46
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 5607.050000000003,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1835"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J412",
+                "os_loss": "K412",
+                "inc_loss": "L412"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 80942.36,
+            "os_loss": 140307.43,
+            "inc_loss": 230961.15
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 9711.360000000015,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1840"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J415",
+                "os_loss": "K415",
+                "inc_loss": "L415"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 0,
+            "os_loss": 288092.4,
+            "inc_loss": 305992.91
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 17900.50999999995,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1841"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J416",
+                "os_loss": "K416",
+                "inc_loss": "L416"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 102707.04,
+            "os_loss": 151180.66,
+            "inc_loss": 259553.95
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 5666.25,
+            "tolerance_used": 5000.0
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1848"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "cells": {
+                "paid_loss": "J419",
+                "os_loss": "K419",
+                "inc_loss": "L419"
+              }
+            }
+          },
+          "current_values": {
+            "paid_loss": 0,
+            "os_loss": 215698.57,
+            "inc_loss": 221741.75
+          },
+          "deltas": {
+            "inc_minus_paid_plus_os": 6043.179999999993,
+            "tolerance_used": 5000.0
+          }
+        }
+      ],
+      "samples_returned": 16,
+      "suggested_action": "Confirm column definitions (do paid/os include same components as incurred?) and correct or document the relationship."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Claim attribute drift across years",
+      "severity": "High",
+      "context": "Claim (Non-Cat Commercial): stable fields changed",
+      "grouping_key": "CLM-G|Claim (Non-Cat Commercial)|attr_drift",
+      "instance_count": 62,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1-1149"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 124
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 48
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1166"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 134
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 58
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1233"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 175
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 94
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1244"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 180
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 99
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1300"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 205
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 124
+            }
+          },
+          "prior_values": {
+            "state": "CA",
+            "policy_limit": 5000000
+          },
+          "current_values": {
+            "state": "NA",
+            "policy_limit": 500000
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1302"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 206
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 125
+            }
+          },
+          "prior_values": {
+            "state": "IL",
+            "policy_limit": 10000000
+          },
+          "current_values": {
+            "state": "NA",
+            "policy_limit": 1000000
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1303"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 207
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 126
+            }
+          },
+          "prior_values": {
+            "status": "Open",
+            "state": "CA",
+            "policy_limit": 10000000
+          },
+          "current_values": {
+            "status": "Closed",
+            "state": "NA",
+            "policy_limit": 1000000
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1305"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 208
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 127
+            }
+          },
+          "prior_values": {
+            "state": "CA",
+            "policy_limit": 2000000
+          },
+          "current_values": {
+            "state": "NA",
+            "policy_limit": 200000
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1306"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 209
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 128
+            }
+          },
+          "prior_values": {
+            "state": "CA",
+            "policy_limit": 2000000
+          },
+          "current_values": {
+            "state": "NA",
+            "policy_limit": 200000
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1331"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 221
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 140
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1343"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 226
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 145
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1354"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 233
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 151
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1366"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 239
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 157
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1399"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 259
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 175
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1408"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 264
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 180
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1424"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 274
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 189
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1459"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 293
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 208
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1464"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 296
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 211
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1469"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 299
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 214
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1477"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 306
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 221
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1480"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 308
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 223
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1481"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 309
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 224
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1506"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 323
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 238
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1512"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 327
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 242
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1520"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 333
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 248
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1545"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 343
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 258
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1546"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 344
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 259
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1553"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 349
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 264
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1555"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 351
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 266
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1561"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 356
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 271
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1562"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 357
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 272
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1563"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 358
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 273
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1567"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 360
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 275
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1575"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 365
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 280
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1582"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 369
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 283
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1584"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 370
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 284
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1586"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 372
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 286
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1588"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 374
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 288
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1591"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 376
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 290
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1594"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 378
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 292
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1597"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 379
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 293
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1599"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 380
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 294
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1602"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 382
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 296
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1608"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 384
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 298
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1615"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 386
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 300
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1616"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 387
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 301
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1623"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 389
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 303
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1630"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 390
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 304
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1631"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 391
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 305
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1633"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 392
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Commercial)",
+              "row": 306
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        }
+      ],
+      "samples_returned": 50,
+      "suggested_action": "Validate claim key linkage; correct stable attributes.",
+      "evidence_csv_base64": "Y2hhbmdlcyxjbGFpbV9pZA0KInsiInN0YXR1cyIiOiBbIiJPcGVuIiIsICIiQ2xvc2VkIiJdfSIsQzEtMTE0OQ0KInsiInN0YXR1cyIiOiBbIiJPcGVuIiIsICIiQ2xvc2VkIiJdfSIsQzEtMTE2Ng0KInsiInN0YXR1cyIiOiBbIiJPcGVuIiIsICIiQ2xvc2VkIiJdfSIsQzEtMTIzMw0KInsiInN0YXR1cyIiOiBbIiJPcGVuIiIsICIiQ2xvc2VkIiJdfSIsQzEtMTI0NA0KInsiInN0YXRlIiI6IFsiIkNBIiIsICIiTkEiIl0sICIicG9saWN5X2xpbWl0IiI6IFs1MDAwMDAwLCA1MDAwMDBdfSIsQzEtMTMwMA0KInsiInN0YXRlIiI6IFsiIklMIiIsICIiTkEiIl0sICIicG9saWN5X2xpbWl0IiI6IFsxMDAwMDAwMCwgMTAwMDAwMF19IixDMS0xMzAyDQoieyIic3RhdHVzIiI6IFsiIk9wZW4iIiwgIiJDbG9zZWQiIl0sICIic3RhdGUiIjogWyIiQ0EiIiwgIiJOQSIiXSwgIiJwb2xpY3lfbGltaXQiIjogWzEwMDAwMDAwLCAxMDAwMDAwXX0iLEMxLTEzMDMNCiJ7IiJzdGF0ZSIiOiBbIiJDQSIiLCAiIk5BIiJdLCAiInBvbGljeV9saW1pdCIiOiBbMjAwMDAwMCwgMjAwMDAwXX0iLEMxLTEzMDUNCiJ7IiJzdGF0ZSIiOiBbIiJDQSIiLCAiIk5BIiJdLCAiInBvbGljeV9saW1pdCIiOiBbMjAwMDAwMCwgMjAwMDAwXX0iLEMxLTEzMDYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTEzMzENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTEzNDMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTEzNTQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTEzNjYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTEzOTkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0MDgNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0MjQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0NTkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0NjQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0NjkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0NzcNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0ODANCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE0ODENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1MDYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1MTINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1MjANCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NDUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NDYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NTMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NTUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NjENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NjINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NjMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NjcNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1NzUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1ODINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1ODQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1ODYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1ODgNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1OTENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1OTQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1OTcNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE1OTkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MDINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MDgNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MTUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MTYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MjMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzANCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzYNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2MzkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NDINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NDQNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NDUNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NTENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NTINCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NTMNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NTkNCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NjENCiJ7IiJzdGF0dXMiIjogWyIiT3BlbiIiLCAiIkNsb3NlZCIiXX0iLEMxLTE2NjINCg=="
+    },
+    {
+      "rule_id": "OTH-B",
+      "title": "Reporting policy changed (threshold/window)",
+      "severity": "Medium",
+      "context": "Claim (Cat Commercial): large-claim note changed",
+      "grouping_key": "OTH-B|Claim (Cat Commercial)|note_change",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": null,
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A10"
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "cell": "A10"
+            }
+          },
+          "prior_values": {
+            "note": "Notes: gross incurred losses greater than $250000 for large catastrophe only (from AY 2019 to 2023); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 250000.0,
+            "window": [
+              2019,
+              2023
+            ]
+          },
+          "current_values": {
+            "note": "Notes: gross incurred losses greater than $250000 for large catastrophe only (from AY 2020 to 2024); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 250000.0,
+            "window": [
+              2020,
+              2024
+            ]
+          },
+          "deltas": {
+            "changes": {
+              "window": [
+                [
+                  2019,
+                  2023
+                ],
+                [
+                  2020,
+                  2024
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm intended rolling window/threshold and ensure all exhibits use the same scope."
+    },
+    {
+      "rule_id": "CLM-B",
+      "title": "Missing large claims vs prior (unexplained)",
+      "severity": "High",
+      "context": "Claim (Cat Commercial): missing in current within overlap AY 2020-2023; threshold=$250,000",
+      "grouping_key": "CLM-B|Claim (Cat Commercial)|missing_unexplained|AY2020-2023|thr250000.0",
+      "instance_count": 15,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1-1113"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 34
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2020,
+            "inc_loss": 4389957.29,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1143"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 36
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2020,
+            "inc_loss": 4166745.11,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1152"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 38
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2020,
+            "inc_loss": 12965049.16,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1195"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 43
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2020,
+            "inc_loss": 3158764.17,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1241"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 49
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 3404731.05,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1242"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 50
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2020,
+            "inc_loss": 11393739.38,
+            "status": "Open"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1271"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 55
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 12818314.89,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1275"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 56
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 5660900.12,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1342"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 68
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 3773305.12,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1362"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 70
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2022,
+            "inc_loss": 4445179.05,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1363"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 71
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 3373406.2,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1404"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 76
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 7727861.86,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1454"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 85
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2022,
+            "inc_loss": 4041031.81,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1461"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 86
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2021,
+            "inc_loss": 3641245.05,
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1660"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 108
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "ay": 2023,
+            "inc_loss": 13545239.46,
+            "status": "Open"
+          }
+        }
+      ],
+      "samples_returned": 15,
+      "suggested_action": "Confirm continuity; add back missing large claims or explain (window/threshold/segment change)."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Claim attribute drift across years",
+      "severity": "Medium",
+      "context": "Claim (Cat Commercial): stable fields changed",
+      "grouping_key": "CLM-G|Claim (Cat Commercial)|attr_drift",
+      "instance_count": 13,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C1-1349"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 69
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 41
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1386"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 73
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 43
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1431"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 80
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 49
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1543"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 94
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 61
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1544"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 95
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 62
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1583"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 97
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 64
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1603"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 99
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 66
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1604"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 100
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 67
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1618"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 101
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 68
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1627"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 103
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 70
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1637"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 104
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 71
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1649"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 106
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 73
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C1-1655"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 107
+            },
+            "current": {
+              "sheet": "Claim (Cat Commercial)",
+              "row": 74
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        }
+      ],
+      "samples_returned": 13,
+      "suggested_action": "Validate claim key linkage; correct stable attributes."
+    },
+    {
+      "rule_id": "OTH-B",
+      "title": "Reporting policy changed (threshold/window)",
+      "severity": "Medium",
+      "context": "Claim (Non-Cat Personal): large-claim note changed",
+      "grouping_key": "OTH-B|Claim (Non-Cat Personal)|note_change",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": null,
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "A10"
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "A10"
+            }
+          },
+          "prior_values": {
+            "note": "Notes: gross incurred losses greater than $50000 excluding large catastrophe (from AY 2019 to 2023); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 50000.0,
+            "window": [
+              2019,
+              2023
+            ]
+          },
+          "current_values": {
+            "note": "Notes: gross incurred losses greater than $50000 excluding large catastrophe (from AY 2020 to 2024); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 50000.0,
+            "window": [
+              2020,
+              2024
+            ]
+          },
+          "deltas": {
+            "changes": {
+              "window": [
+                [
+                  2019,
+                  2023
+                ],
+                [
+                  2020,
+                  2024
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm intended rolling window/threshold and ensure all exhibits use the same scope."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Claim attribute drift across years",
+      "severity": "Medium",
+      "context": "Claim (Non-Cat Personal): stable fields changed",
+      "grouping_key": "CLM-G|Claim (Non-Cat Personal)|attr_drift",
+      "instance_count": 16,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C2-0428"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 81
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 41
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0434"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 86
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 46
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0559"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 150
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 108
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0563"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 151
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 109
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0579"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 159
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 117
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0581"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 161
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 119
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0582"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 162
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 120
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0590"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 166
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 124
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0602"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 174
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 132
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0613"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 179
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 137
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0636"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 189
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 147
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0639"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 190
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 148
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0640"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 191
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 149
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0642"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 192
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 150
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0651"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 193
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 151
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0652"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 194
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "row": 152
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        }
+      ],
+      "samples_returned": 16,
+      "suggested_action": "Validate claim key linkage; correct stable attributes."
+    },
+    {
+      "rule_id": "CLM-D",
+      "title": "Abnormal claim development (paid decreased materially)",
+      "severity": "High",
+      "context": "Claim (Non-Cat Personal): paid_loss decreased >50% and >$50k",
+      "grouping_key": "CLM-D|Claim (Non-Cat Personal)|paid_decrease",
+      "instance_count": 2,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C2-0547"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J139"
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J97"
+            }
+          },
+          "prior_values": {
+            "paid_loss": 333285.22
+          },
+          "current_values": {
+            "paid_loss": 79471.53
+          },
+          "deltas": {
+            "paid_change": -253813.68999999997,
+            "pct_change": -0.7615509922702243
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0559"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J150"
+            },
+            "current": {
+              "sheet": "Claim (Non-Cat Personal)",
+              "cell": "J108"
+            }
+          },
+          "prior_values": {
+            "paid_loss": 990213.34
+          },
+          "current_values": {
+            "paid_loss": 226801
+          },
+          "deltas": {
+            "paid_change": -763412.34,
+            "pct_change": -0.7709574383233415
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Confirm reversals/recoveries or data restatement."
+    },
+    {
+      "rule_id": "OTH-B",
+      "title": "Reporting policy changed (threshold/window)",
+      "severity": "Medium",
+      "context": "Claim (Cat Personal): large-claim note changed",
+      "grouping_key": "OTH-B|Claim (Cat Personal)|note_change",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": null,
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "cell": "A10"
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "cell": "A10"
+            }
+          },
+          "prior_values": {
+            "note": "Notes: gross incurred losses greater than $250000 for large catastrophe only (from AY 2019 to 2023); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 250000.0,
+            "window": [
+              2019,
+              2023
+            ]
+          },
+          "current_values": {
+            "note": "Notes: gross incurred losses greater than $250000 for large catastrophe only (from AY 2020 to 2024); paid/outstanding/gross incurred losses include expense and can be greater than policy limit",
+            "threshold": 250000.0,
+            "window": [
+              2020,
+              2024
+            ]
+          },
+          "deltas": {
+            "changes": {
+              "window": [
+                [
+                  2019,
+                  2023
+                ],
+                [
+                  2020,
+                  2024
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm intended rolling window/threshold and ensure all exhibits use the same scope."
+    },
+    {
+      "rule_id": "CLM-F",
+      "title": "Description suggests minor loss but incurred is very large",
+      "severity": "Medium",
+      "context": "Claim (Cat Personal): minor narrative with large incurred",
+      "grouping_key": "CLM-F|Claim (Cat Personal)|minor_vs_major",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C2-0737"
+          },
+          "where": {
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "cells": {
+                "description": "M77",
+                "inc_loss": "L77"
+              }
+            }
+          },
+          "current_values": {
+            "inc_loss": 7446657.96,
+            "description": "Minor roof collapse over garage damaged stored property and interior finishes."
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Verify description/amount linkage and currency/units."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Claim attribute drift across years",
+      "severity": "Medium",
+      "context": "Claim (Cat Personal): stable fields changed",
+      "grouping_key": "CLM-G|Claim (Cat Personal)|attr_drift",
+      "instance_count": 12,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "claim_id": "C2-0569"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 51
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 40
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0576"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 52
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 41
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0578"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 53
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 42
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0592"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 57
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 46
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0607"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 60
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 49
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0617"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 65
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 54
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0622"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 68
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 57
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0637"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 71
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 60
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0638"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 72
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 61
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0646"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 73
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 62
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0647"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 74
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 63
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        },
+        {
+          "entity_key": {
+            "claim_id": "C2-0648"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 75
+            },
+            "current": {
+              "sheet": "Claim (Cat Personal)",
+              "row": 64
+            }
+          },
+          "prior_values": {
+            "status": "Open"
+          },
+          "current_values": {
+            "status": "Closed"
+          }
+        }
+      ],
+      "samples_returned": 12,
+      "suggested_action": "Validate claim key linkage; correct stable attributes."
+    },
+    {
+      "rule_id": "EXP-A",
+      "title": "Obvious exposure-row errors (missing/invalid limit)",
+      "severity": "High",
+      "context": "Exposure Listing (Commercial): limit must be populated and >0",
+      "grouping_key": "EXP-A|Exposure Listing (Commercial)|invalid_limit|current",
+      "instance_count": 6,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "policy_id": "P1-232999"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K14"
+            }
+          },
+          "current_values": {
+            "limit": null
+          }
+        },
+        {
+          "entity_key": {
+            "policy_id": "P1-233152"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K125"
+            }
+          },
+          "current_values": {
+            "limit": null
+          }
+        },
+        {
+          "entity_key": {
+            "policy_id": "P1-233267"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K204"
+            }
+          },
+          "current_values": {
+            "limit": null
+          }
+        },
+        {
+          "entity_key": {
+            "policy_id": "P1-233398"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K294"
+            }
+          },
+          "current_values": {
+            "limit": 0
+          }
+        },
+        {
+          "entity_key": {
+            "policy_id": "P1-242815"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K2740"
+            }
+          },
+          "current_values": {
+            "limit": 0
+          }
+        },
+        {
+          "entity_key": {
+            "policy_id": "P1-243036"
+          },
+          "where": {
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "cell": "K2895"
+            }
+          },
+          "current_values": {
+            "limit": 0
+          }
+        }
+      ],
+      "samples_returned": 6,
+      "suggested_action": "Populate correct limits; verify mapping."
+    },
+    {
+      "rule_id": "EXP-C",
+      "title": "Portfolio composition drift (policy count changed materially)",
+      "severity": "Medium",
+      "context": "Exposure Listing (Commercial): policy count YoY change",
+      "grouping_key": "EXP-C|Exposure Listing (Commercial)|count_drift",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)"
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)"
+            }
+          },
+          "prior_values": {
+            "policy_count": 3903
+          },
+          "current_values": {
+            "policy_count": 2906
+          },
+          "deltas": {
+            "pct_change": -0.25544452984883426
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm scope/portfolio changes and reconcile to other exhibits."
+    },
+    {
+      "rule_id": "EXP-C",
+      "title": "Portfolio composition drift (major state removed / 0 share)",
+      "severity": "High",
+      "context": "Exposure Listing (Commercial): state share moved by >=25pp",
+      "grouping_key": "EXP-C|Exposure Listing (Commercial)|state_mix_shift",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)"
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)"
+            }
+          },
+          "prior_values": {
+            "share": 0.2836279784780938,
+            "count": 1107
+          },
+          "current_values": {
+            "share": 0.0,
+            "count": 0
+          },
+          "deltas": {
+            "share_pp": -28.36279784780938
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm geography shift is intended."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top prior policies missing in current submission",
+      "severity": "Medium",
+      "context": "Exposure Listing (Commercial): top 25 by WP and limit continuity (insured_id/policy_id)",
+      "grouping_key": "EXP-E|Exposure Listing (Commercial)|top25_missing",
+      "instance_count": 26,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "insured_id": "L1-230303",
+            "policy_id": "P1-231232"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2150
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 171013.51,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-230723",
+            "policy_id": "P1-232889"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3807
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170498.76,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-230378",
+            "policy_id": "P1-231520"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2438
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167143.54,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-160104",
+            "policy_id": "P1-230845"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1763
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170752.49,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-190098",
+            "policy_id": "P1-231270"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2188
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170218.83,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-220140",
+            "policy_id": "P1-231192"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2110
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 168676.48,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-200137",
+            "policy_id": "P1-230533"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1451
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 168450.38,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-230008",
+            "policy_id": "P1-230051"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 969
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167757.45,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-220312",
+            "policy_id": "P1-232546"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3464
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170018.12,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-220376",
+            "policy_id": "P1-222727"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 93
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 95056.23,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-160376",
+            "policy_id": "P1-222733"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 99
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 110177.78,
+            "limit": 10000000,
+            "state": "TX",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-130250",
+            "policy_id": "P1-232336"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3254
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167472.85,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-200733",
+            "policy_id": "P1-232857"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3775
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 168894.34,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-230209",
+            "policy_id": "P1-230854"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1772
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170115.5,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-140191",
+            "policy_id": "P1-231533"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2451
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170617.75,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-220370",
+            "policy_id": "P1-222656"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 22
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 153640.72,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-180431",
+            "policy_id": "P1-222718"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 84
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 150865.41,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-120384",
+            "policy_id": "P1-222735"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 101
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 112457.81,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-170696",
+            "policy_id": "P1-222734"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 100
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 112615.87,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-210433",
+            "policy_id": "P1-222748"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 114
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 97978.84,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-130029",
+            "policy_id": "P1-230242"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1160
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 170126.5,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-230695",
+            "policy_id": "P1-232791"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3709
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167572.12,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-220215",
+            "policy_id": "P1-231838"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 2756
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167161.7,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-170027",
+            "policy_id": "P1-230153"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 1071
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 168699.91,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-210391",
+            "policy_id": "P1-232837"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 3755
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 168167.81,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L1-200767",
+            "policy_id": "P1-222666"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Commercial)",
+              "row": 32
+            },
+            "current": {
+              "sheet": "Exposure Listing (Commercial)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 105464.44,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        }
+      ],
+      "samples_returned": 26,
+      "suggested_action": "Confirm non-renewals/scope changes or ID mapping; provide bridge."
+    },
+    {
+      "rule_id": "EXP-C",
+      "title": "Portfolio composition drift (major state removed / 0 share)",
+      "severity": "High",
+      "context": "Exposure Listing (Personal): state share moved by >=25pp",
+      "grouping_key": "EXP-C|Exposure Listing (Personal)|state_mix_shift",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)"
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)"
+            }
+          },
+          "prior_values": {
+            "share": 0.3028624192059095,
+            "count": 984
+          },
+          "current_values": {
+            "share": 0.0,
+            "count": 0
+          },
+          "deltas": {
+            "share_pp": -30.28624192059095
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm geography shift is intended."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top prior policies missing in current submission",
+      "severity": "Medium",
+      "context": "Exposure Listing (Personal): top 25 by WP and limit continuity (insured_id/policy_id)",
+      "grouping_key": "EXP-E|Exposure Listing (Personal)|top25_missing",
+      "instance_count": 10,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "insured_id": "L2-190414",
+            "policy_id": "P2-222622"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 237
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 112700.44,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-180515",
+            "policy_id": "P2-222548"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 163
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 127773.79,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-160689",
+            "policy_id": "P2-222589"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 204
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 134614.29,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-200567",
+            "policy_id": "P2-222637"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 252
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 125290.16,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-150348",
+            "policy_id": "P2-222427"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 42
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 129085.98,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-230051",
+            "policy_id": "P2-230343"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 1162
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 165194.84,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-220543",
+            "policy_id": "P2-222486"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 101
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 104502.15,
+            "limit": 10000000,
+            "state": "TX",
+            "new_renewed": "New"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-200562",
+            "policy_id": "P2-222606"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 221
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 128247.45,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-150380",
+            "policy_id": "P2-222638"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 253
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 116661.1,
+            "limit": 10000000,
+            "state": "CA",
+            "new_renewed": "Renewed"
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-230357",
+            "policy_id": "P2-232039"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 2858
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "status": "not_found"
+            }
+          },
+          "prior_values": {
+            "written_premium": 167003.2,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          }
+        }
+      ],
+      "samples_returned": 10,
+      "suggested_action": "Confirm non-renewals/scope changes or ID mapping; provide bridge."
+    },
+    {
+      "rule_id": "EXP-E",
+      "title": "Top policies show implausible renewal attribute drift",
+      "severity": "High",
+      "context": "Exposure Listing (Personal): matched top prior policies show renewal label/premium-limit drift (merged types)",
+      "grouping_key": "EXP-E|Exposure Listing (Personal)|top25_drift",
+      "instance_count": 4,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "insured_id": "L2-210044",
+            "policy_id": "P2-230413"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 1232
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 908
+            }
+          },
+          "prior_values": {
+            "written_premium": 171688.69,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 326488.86,
+            "limit": 1000000,
+            "state": "FL",
+            "new_renewed": "New"
+          },
+          "deltas": {
+            "type": "renewed_to_new",
+            "types": [
+              "renewed_to_new",
+              "wp_up_limit_down"
+            ]
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-200489",
+            "policy_id": "P2-232355"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 3174
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 2413
+            }
+          },
+          "prior_values": {
+            "written_premium": 162467.64,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 300705.01,
+            "limit": 2500000,
+            "state": "FL",
+            "new_renewed": "New"
+          },
+          "deltas": {
+            "type": "renewed_to_new",
+            "types": [
+              "renewed_to_new",
+              "wp_up_limit_down"
+            ]
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-200464",
+            "policy_id": "P2-232261"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 3080
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 2338
+            }
+          },
+          "prior_values": {
+            "written_premium": 168896.03,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 181185.04,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "New"
+          },
+          "deltas": {
+            "type": "renewed_to_new",
+            "types": [
+              "renewed_to_new"
+            ]
+          }
+        },
+        {
+          "entity_key": {
+            "insured_id": "L2-200255",
+            "policy_id": "P2-231319"
+          },
+          "where": {
+            "prior": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 2138
+            },
+            "current": {
+              "sheet": "Exposure Listing (Personal)",
+              "row": 1614
+            }
+          },
+          "prior_values": {
+            "written_premium": 166484.91,
+            "limit": 10000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          },
+          "current_values": {
+            "written_premium": 395377.82,
+            "limit": 2000000,
+            "state": "FL",
+            "new_renewed": "Renewed"
+          },
+          "deltas": {
+            "type": "wp_up_limit_down",
+            "types": [
+              "wp_up_limit_down"
+            ]
+          }
+        }
+      ],
+      "samples_returned": 4,
+      "suggested_action": "Validate insured linkage and reconcile to rate/limit changes."
+    },
+    {
+      "rule_id": "EXP-D",
+      "title": "Limit profile totals do not reconcile to exposure listing (policy count mismatch)",
+      "severity": "High",
+      "context": "Limit Profile (Commercial) (current): total policy count should match Exposure Listing (Commercial) row count",
+      "grouping_key": "EXP-D|Limit Profile (Commercial)|count_mismatch_current",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "where": {
+            "current": {
+              "sheet": "Limit Profile (Commercial)",
+              "cell": "F23"
+            },
+            "exposure_listing": {
+              "sheet": "Exposure Listing (Commercial)"
+            }
+          },
+          "current_values": {
+            "limit_profile_total_policies": 4115,
+            "exposure_listing_policies": 2906
+          },
+          "deltas": {
+            "diff": 1209
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Rebuild limit profile from the exposure listing; check filters/scope."
+    },
+    {
+      "rule_id": "EXP-D",
+      "title": "Limit profile totals do not reconcile to exposure listing (policy count mismatch)",
+      "severity": "High",
+      "context": "Limit Profile (Personal) (current): total policy count should match Exposure Listing (Personal) row count",
+      "grouping_key": "EXP-D|Limit Profile (Personal)|count_mismatch_current",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "where": {
+            "current": {
+              "sheet": "Limit Profile (Personal)",
+              "cell": "F23"
+            },
+            "exposure_listing": {
+              "sheet": "Exposure Listing (Personal)"
+            }
+          },
+          "current_values": {
+            "limit_profile_total_policies": 3376,
+            "exposure_listing_policies": 2461
+          },
+          "deltas": {
+            "diff": 915
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Rebuild limit profile from the exposure listing; check filters/scope."
+    },
+    {
+      "rule_id": "PRM-A",
+      "title": "Historical premium development inconsistencies (current < prior)",
+      "severity": "High",
+      "context": "Premium Information: historical GNEPI cell decreased vs prior; tol=max($5k,1%)",
+      "grouping_key": "PRM-A|Premium Information|hist_decrease",
+      "instance_count": 16,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2010
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "E24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "E24"
+            }
+          },
+          "prior_values": {
+            "value": 6525276.19
+          },
+          "current_values": {
+            "value": 6374218.696258462
+          },
+          "deltas": {
+            "delta": -151057.49374153838,
+            "tolerance_used": 65252.761900000005
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2011
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "F24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "F24"
+            }
+          },
+          "prior_values": {
+            "value": 8102020.27
+          },
+          "current_values": {
+            "value": 7881065.472272791
+          },
+          "deltas": {
+            "delta": -220954.79772720858,
+            "tolerance_used": 81020.2027
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2012
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "G24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "G24"
+            }
+          },
+          "prior_values": {
+            "value": 11392260.77
+          },
+          "current_values": {
+            "value": 11098730.21265438
+          },
+          "deltas": {
+            "delta": -293530.5573456194,
+            "tolerance_used": 113922.6077
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2013
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "H24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "H24"
+            }
+          },
+          "prior_values": {
+            "value": 14473277.190000001
+          },
+          "current_values": {
+            "value": 14080499.491578598
+          },
+          "deltas": {
+            "delta": -392777.69842140377,
+            "tolerance_used": 144732.77190000002
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2014
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "I24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "I24"
+            }
+          },
+          "prior_values": {
+            "value": 22155598
+          },
+          "current_values": {
+            "value": 21429510.70986467
+          },
+          "deltas": {
+            "delta": -726087.2901353315,
+            "tolerance_used": 221555.98
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "LoB Total",
+            "year": 2015
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "J24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "J24"
+            }
+          },
+          "prior_values": {
+            "value": 29262255.9
+          },
+          "current_values": {
+            "value": 28012620.803363338
+          },
+          "deltas": {
+            "delta": -1249635.0966366604,
+            "tolerance_used": 292622.559
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2011
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "F19"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "F19"
+            }
+          },
+          "prior_values": {
+            "value": 2465774.68
+          },
+          "current_values": {
+            "value": 2351547.1288291146
+          },
+          "deltas": {
+            "delta": -114227.55117088556,
+            "tolerance_used": 24657.7468
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2012
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "G19"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "G19"
+            }
+          },
+          "prior_values": {
+            "value": 3342898.83
+          },
+          "current_values": {
+            "value": 3052862.8909654804
+          },
+          "deltas": {
+            "delta": -290035.9390345197,
+            "tolerance_used": 33428.988300000005
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2013
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "H19"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "H19"
+            }
+          },
+          "prior_values": {
+            "value": 4447589.83
+          },
+          "current_values": {
+            "value": 4301219.877187889
+          },
+          "deltas": {
+            "delta": -146369.952812111,
+            "tolerance_used": 44475.8983
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2014
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "I19"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "I19"
+            }
+          },
+          "prior_values": {
+            "value": 6758868.47
+          },
+          "current_values": {
+            "value": 6227373.42097749
+          },
+          "deltas": {
+            "delta": -531495.0490225097,
+            "tolerance_used": 67588.6847
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2015
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "J19"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "J19"
+            }
+          },
+          "prior_values": {
+            "value": 8455270.78
+          },
+          "current_values": {
+            "value": 7766690.336099846
+          },
+          "deltas": {
+            "delta": -688580.443900153,
+            "tolerance_used": 84552.70779999999
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2010
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "E20"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "E20"
+            }
+          },
+          "prior_values": {
+            "value": 1944608.07
+          },
+          "current_values": {
+            "value": 1801618.5742555761
+          },
+          "deltas": {
+            "delta": -142989.49574442394,
+            "tolerance_used": 19446.080700000002
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2011
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "F20"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "F20"
+            }
+          },
+          "prior_values": {
+            "value": 2346736
+          },
+          "current_values": {
+            "value": 2240008.753443676
+          },
+          "deltas": {
+            "delta": -106727.24655632395,
+            "tolerance_used": 23467.36
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2013
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "H20"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "H20"
+            }
+          },
+          "prior_values": {
+            "value": 3779697.49
+          },
+          "current_values": {
+            "value": 3533289.744390707
+          },
+          "deltas": {
+            "delta": -246407.74560929323,
+            "tolerance_used": 37796.9749
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2014
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "I20"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "I20"
+            }
+          },
+          "prior_values": {
+            "value": 5845371.24
+          },
+          "current_values": {
+            "value": 5650778.9988871785
+          },
+          "deltas": {
+            "delta": -194592.24111282174,
+            "tolerance_used": 58453.712400000004
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2015
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "J20"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "J20"
+            }
+          },
+          "prior_values": {
+            "value": 8214762.14
+          },
+          "current_values": {
+            "value": 7653707.48726349
+          },
+          "deltas": {
+            "delta": -561054.6527365092,
+            "tolerance_used": 82147.6214
+          }
+        }
+      ],
+      "samples_returned": 16,
+      "suggested_action": "Confirm restatement or correct historical numbers."
+    },
+    {
+      "rule_id": "PRM-B",
+      "title": "Prior projection vs current revised premium (material miss)",
+      "severity": "High",
+      "context": "Premium Information: 2024 projection (prior) vs 2024 Revised (current) LoB Total; tol=max(20%,$250k)",
+      "grouping_key": "PRM-B|Premium Information|2024_proj_vs_rev",
+      "instance_count": 2,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "lob": "Commercial Property",
+            "year": 2024
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "T17"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "T17"
+            }
+          },
+          "prior_values": {
+            "proj_2024": 203400000
+          },
+          "current_values": {
+            "revised_2024": 29790000
+          },
+          "deltas": {
+            "delta": -173610000,
+            "pct_change": -0.8535398230088496
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "year": 2024
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Information",
+              "cell": "T24"
+            },
+            "current": {
+              "sheet": "Premium Information",
+              "cell": "T24"
+            }
+          },
+          "prior_values": {
+            "proj_2024": 133630000
+          },
+          "current_values": {
+            "revised_2024": 9920000
+          },
+          "deltas": {
+            "delta": -123710000,
+            "pct_change": -0.925765172491207
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Explain the miss and reconcile to exposures/pipeline."
+    },
+    {
+      "rule_id": "PRM-E",
+      "title": "Projected vs revised premium differs materially within submission",
+      "severity": "High",
+      "context": "Premium Information (current): 2024 Projected vs 2024 Revised LoB Total; tol=max(20%,$250k)",
+      "grouping_key": "PRM-E|Premium Information|2024_proj_vs_rev_within",
+      "instance_count": 2,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "lob": "Commercial Property",
+            "year": 2024
+          },
+          "where": {
+            "current": {
+              "sheet": "Premium Information",
+              "cells": {
+                "proj": "S17",
+                "rev": "T17"
+              }
+            }
+          },
+          "current_values": {
+            "proj_2024": 203400000,
+            "revised_2024": 29790000
+          },
+          "deltas": {
+            "delta": -173610000,
+            "pct_change": -0.8535398230088496
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "year": 2024
+          },
+          "where": {
+            "current": {
+              "sheet": "Premium Information",
+              "cells": {
+                "proj": "S24",
+                "rev": "T24"
+              }
+            }
+          },
+          "current_values": {
+            "proj_2024": 133630000,
+            "revised_2024": 9920000
+          },
+          "deltas": {
+            "delta": -123710000,
+            "pct_change": -0.925765172491207
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Provide a bridge explaining the revision."
+    },
+    {
+      "rule_id": "PRM-A",
+      "title": "Historical premium development inconsistencies (current < prior)",
+      "severity": "High",
+      "context": "Premium Projection: historical actual GNEPI decreased vs prior; tol=max($5k,1%)",
+      "grouping_key": "PRM-A|Premium Projection|hist_decrease",
+      "instance_count": 10,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2010
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "J13"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "J13"
+            }
+          },
+          "prior_values": {
+            "value": 1944608.07
+          },
+          "current_values": {
+            "value": 1801618.5742555761
+          },
+          "deltas": {
+            "delta": -142989.49574442394,
+            "tolerance_used": 19446.080700000002
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2011
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "I14"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "I14"
+            }
+          },
+          "prior_values": {
+            "value": 2465774.68
+          },
+          "current_values": {
+            "value": 2351547.1288291146
+          },
+          "deltas": {
+            "delta": -114227.55117088556,
+            "tolerance_used": 24657.7468
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2011
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "J14"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "J14"
+            }
+          },
+          "prior_values": {
+            "value": 2346736
+          },
+          "current_values": {
+            "value": 2240008.753443676
+          },
+          "deltas": {
+            "delta": -106727.24655632395,
+            "tolerance_used": 23467.36
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2012
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "I15"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "I15"
+            }
+          },
+          "prior_values": {
+            "value": 3342898.83
+          },
+          "current_values": {
+            "value": 3052862.8909654804
+          },
+          "deltas": {
+            "delta": -290035.9390345197,
+            "tolerance_used": 33428.988300000005
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2013
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "I16"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "I16"
+            }
+          },
+          "prior_values": {
+            "value": 4447589.83
+          },
+          "current_values": {
+            "value": 4301219.877187889
+          },
+          "deltas": {
+            "delta": -146369.952812111,
+            "tolerance_used": 44475.8983
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2013
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "J16"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "J16"
+            }
+          },
+          "prior_values": {
+            "value": 3779697.49
+          },
+          "current_values": {
+            "value": 3533289.744390707
+          },
+          "deltas": {
+            "delta": -246407.74560929323,
+            "tolerance_used": 37796.9749
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2014
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "I17"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "I17"
+            }
+          },
+          "prior_values": {
+            "value": 6758868.47
+          },
+          "current_values": {
+            "value": 6227373.42097749
+          },
+          "deltas": {
+            "delta": -531495.0490225097,
+            "tolerance_used": 67588.6847
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2014
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "J17"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "J17"
+            }
+          },
+          "prior_values": {
+            "value": 5845371.24
+          },
+          "current_values": {
+            "value": 5650778.9988871785
+          },
+          "deltas": {
+            "delta": -194592.24111282174,
+            "tolerance_used": 58453.712400000004
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "CA",
+            "year": 2015
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "I18"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "I18"
+            }
+          },
+          "prior_values": {
+            "value": 8455270.78
+          },
+          "current_values": {
+            "value": 7766690.336099846
+          },
+          "deltas": {
+            "delta": -688580.443900153,
+            "tolerance_used": 84552.70779999999
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "state": "FL",
+            "year": 2015
+          },
+          "where": {
+            "prior": {
+              "sheet": "Premium Projection",
+              "cell": "J18"
+            },
+            "current": {
+              "sheet": "Premium Projection",
+              "cell": "J18"
+            }
+          },
+          "prior_values": {
+            "value": 8214762.14
+          },
+          "current_values": {
+            "value": 7653707.48726349
+          },
+          "deltas": {
+            "delta": -561054.6527365092,
+            "tolerance_used": 82147.6214
+          }
+        }
+      ],
+      "samples_returned": 10,
+      "suggested_action": "Confirm restatement or correct formulas feeding premium projection."
+    },
+    {
+      "rule_id": "RTC-B",
+      "title": "Prior projected rate change vs current actual differs materially",
+      "severity": "High",
+      "context": "Rate Change: 2024 Projected (prior) vs 2024 actual (current) LoB Average; tol=3 pp",
+      "grouping_key": "RTC-B|Rate Change|2024_proj_vs_act",
+      "instance_count": 2,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "lob": "Commercial Property",
+            "year": 2024
+          },
+          "where": {
+            "prior": {
+              "sheet": "Rate Change",
+              "cell": "S17"
+            },
+            "current": {
+              "sheet": "Rate Change",
+              "cell": "S17"
+            }
+          },
+          "prior_values": {
+            "proj_2024_pct": 4.0247197640118
+          },
+          "current_values": {
+            "actual_2024_pct": -2.4647532729103725
+          },
+          "deltas": {
+            "pp_diff": -6.489473036922172
+          }
+        },
+        {
+          "entity_key": {
+            "lob": "Personal Property",
+            "year": 2024
+          },
+          "where": {
+            "prior": {
+              "sheet": "Rate Change",
+              "cell": "S24"
+            },
+            "current": {
+              "sheet": "Rate Change",
+              "cell": "S24"
+            }
+          },
+          "prior_values": {
+            "proj_2024_pct": 7.547414502731423
+          },
+          "current_values": {
+            "actual_2024_pct": 16.196370967741935
+          },
+          "deltas": {
+            "pp_diff": 8.648956465010512
+          }
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Explain projection miss; confirm basis and mix changes."
+    },
+    {
+      "rule_id": "CLM-E",
+      "title": "Claim scope appears inconsistent with exposure scope (state present in claims but absent in exposures)",
+      "severity": "High",
+      "context": "Claim (Non-Cat Commercial) vs exposure listing: state CA appears in claims but 0 policies in exposure listing (current)",
+      "grouping_key": "CLM-E|Claim (Non-Cat Commercial)|state_missing_in_exposure",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "current_claims": {
+              "sheet": "Claim (Non-Cat Commercial)"
+            },
+            "current_exposures": {
+              "sheet": "Exposure Listing (Commercial)"
+            }
+          },
+          "current_values": {
+            "claim_count_state": 122,
+            "total_claims": 408,
+            "exposure_policies_state": 0
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm whether a state segment was removed/moved to another treaty or whether exposure listing is missing the state; ensure all exhibits align in scope."
+    },
+    {
+      "rule_id": "CLM-E",
+      "title": "Claim scope appears inconsistent with exposure scope (state present in claims but absent in exposures)",
+      "severity": "High",
+      "context": "Claim (Cat Commercial) vs exposure listing: state CA appears in claims but 0 policies in exposure listing (current)",
+      "grouping_key": "CLM-E|Claim (Cat Commercial)|state_missing_in_exposure",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "current_claims": {
+              "sheet": "Claim (Cat Commercial)"
+            },
+            "current_exposures": {
+              "sheet": "Exposure Listing (Commercial)"
+            }
+          },
+          "current_values": {
+            "claim_count_state": 26,
+            "total_claims": 85,
+            "exposure_policies_state": 0
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm whether a state segment was removed/moved to another treaty or whether exposure listing is missing the state; ensure all exhibits align in scope."
+    },
+    {
+      "rule_id": "CLM-E",
+      "title": "Claim scope appears inconsistent with exposure scope (state present in claims but absent in exposures)",
+      "severity": "High",
+      "context": "Claim (Non-Cat Personal) vs exposure listing: state CA appears in claims but 0 policies in exposure listing (current)",
+      "grouping_key": "CLM-E|Claim (Non-Cat Personal)|state_missing_in_exposure",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "current_claims": {
+              "sheet": "Claim (Non-Cat Personal)"
+            },
+            "current_exposures": {
+              "sheet": "Exposure Listing (Personal)"
+            }
+          },
+          "current_values": {
+            "claim_count_state": 54,
+            "total_claims": 197,
+            "exposure_policies_state": 0
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm whether a state segment was removed/moved to another treaty or whether exposure listing is missing the state; ensure all exhibits align in scope."
+    },
+    {
+      "rule_id": "CLM-E",
+      "title": "Claim scope appears inconsistent with exposure scope (state present in claims but absent in exposures)",
+      "severity": "High",
+      "context": "Claim (Cat Personal) vs exposure listing: state CA appears in claims but 0 policies in exposure listing (current)",
+      "grouping_key": "CLM-E|Claim (Cat Personal)|state_missing_in_exposure",
+      "instance_count": 1,
+      "delta_summary": {},
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA"
+          },
+          "where": {
+            "current_claims": {
+              "sheet": "Claim (Cat Personal)"
+            },
+            "current_exposures": {
+              "sheet": "Exposure Listing (Personal)"
+            }
+          },
+          "current_values": {
+            "claim_count_state": 26,
+            "total_claims": 68,
+            "exposure_policies_state": 0
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Confirm whether a state segment was removed/moved to another treaty or whether exposure listing is missing the state; ensure all exhibits align in scope."
+    }
+  ]
+}

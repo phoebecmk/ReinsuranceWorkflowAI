@@ -1,0 +1,868 @@
+{
+  "meta": {
+    "prior_workbook": "test1_UmbrellaXoL_2024.xlsx",
+    "current_workbook": "test1_UmbrellaXoL_2025.xlsx",
+    "run_time_utc": "2026-02-14T15:11:05Z",
+    "comparability_mode": "strict",
+    "tolerances": {
+      "abs": 5000,
+      "rel": 0.01,
+      "rate_pp": 2.0
+    },
+    "schema_profiles": {
+      "prior": {
+        "present_tabs": [
+          "Intro",
+          "WP by State & Segment",
+          "Large Claims (subline 1)",
+          "Large Claims (subline 2)",
+          "Large Claims (subline 3)",
+          "Rate Change (subline 1)",
+          "Rate Change (subline 2)",
+          "Rate Change (subline 3)",
+          "Limit Profile (in-force)"
+        ]
+      },
+      "current": {
+        "present_tabs": [
+          "Intro",
+          "WP by State & Segment",
+          "Large Claims (subline 1)",
+          "Large Claims (subline 2)",
+          "Rate Change (subline 1)",
+          "Rate Change (subline 2)",
+          "Limit Profile (in-force)"
+        ]
+      }
+    }
+  },
+  "issues": [
+    {
+      "rule_id": "SEC-A",
+      "title": "Section/subline inventory drift (Subline 3 exhibits removed)",
+      "severity": "High",
+      "context": {
+        "notes": "Current submission lacks Subline 3; impacts experience comparability across claims, rate change, WP, and in-force limit profile."
+      },
+      "grouping_key": "SEC-A::Subline 3 removed",
+      "instance_count": 2,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_key": "Large Claims (subline 3)",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 3)"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 3)"
+            }
+          },
+          "prior_values": null,
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "Rate Change (subline 3)",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Rate Change (subline 3)"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Rate Change (subline 3)"
+            }
+          },
+          "prior_values": null,
+          "current_values": null,
+          "deltas": null
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "Confirm whether Subline 3 was exited/moved to another treaty; provide a bridge/restated exhibits for like-for-like comparison, or include the missing Subline 3 tabs."
+    },
+    {
+      "rule_id": "OTH-A",
+      "title": "Program terms changed materially year-over-year (retention/limit, reinstatements, commission disclosure)",
+      "severity": "High",
+      "context": {
+        "basis": "Treaty terms as shown on Intro"
+      },
+      "grouping_key": "OTH-A::Terms change",
+      "instance_count": 3,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_key": "Retention & Limit",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Intro",
+              "cell": "B9"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Intro",
+              "cell": "B9"
+            }
+          },
+          "prior_values": {
+            "Retention & Limit": "$10,000,000 xs $1,000,000"
+          },
+          "current_values": {
+            "Retention & Limit": "$5,000,000 xs $5,000,000"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "Reinstatements",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Intro",
+              "cell": "B10"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Intro",
+              "cell": "B10"
+            }
+          },
+          "prior_values": {
+            "Reinstatements": "1 free; 1 @ 100%"
+          },
+          "current_values": {
+            "Reinstatements": "2 free; 2 @ 100%"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "Commission/Brokerage disclosure",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Intro",
+              "cell": "B11"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Intro",
+              "cell": "B11"
+            }
+          },
+          "prior_values": {
+            "Commission": "10% broker B; 5% on reinstatements"
+          },
+          "current_values": {
+            "Commission": null
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm intended structure and ensure pricing assumptions (rate/ROL, expected loss pick, reinstatement pricing, net premium after commission) are updated consistently; clarify commission in current submission (appears blank)."
+    },
+    {
+      "rule_id": "CLM-B",
+      "title": "Missing large claims vs prior (unexplained; Subline 2)",
+      "severity": "High",
+      "context": {
+        "overlap_window": {
+          "prior_AY": [
+            2020,
+            2023
+          ],
+          "current_AY": [
+            2020,
+            2024
+          ],
+          "eligible_overlap": [
+            2020,
+            2023
+          ]
+        },
+        "threshold_inferred_current_total_incurred_min": 57014.23
+      },
+      "grouping_key": "CLM-B::Subline 2 overlap AY2020-2023",
+      "instance_count": 7,
+      "delta_summary": {
+        "count_missing": 7,
+        "prior_total_incurred_sum": 12448211.36
+      },
+      "instances": [
+        {
+          "entity_key": "C1--00232",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A95"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00232"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 1492642.64,
+            "Accident Year": 2022
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00235",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A96"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00235"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 2758421.21,
+            "Accident Year": 2022
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00252",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A106"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00252"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 1394151.8,
+            "Accident Year": 2022
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00260",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A110"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00260"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 1257754.35,
+            "Accident Year": 2022
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00318",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A136"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00318"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 2038620.19,
+            "Accident Year": 2022
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00436",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A180"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00436"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 2074471.94,
+            "Accident Year": 2023
+          },
+          "current_values": null,
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00469",
+          "status": "not_found",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "A194"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "row_key": {
+                "Claim Number": "C1--00469"
+              }
+            }
+          },
+          "prior_values": {
+            "Total Incurred": 1432149.23,
+            "Accident Year": 2023
+          },
+          "current_values": null,
+          "deltas": null
+        }
+      ],
+      "samples_returned": 7,
+      "suggested_action": "Confirm whether these claims rolled to another section/treaty, were filtered out, or claim IDs changed. If filtered, add an explicit scope/threshold note and provide reconciliation; otherwise restore the missing claims."
+    },
+    {
+      "rule_id": "CLM-G",
+      "title": "Closed/stable claim attribute drift across years (Subline 2)",
+      "severity": "High",
+      "context": {
+        "notes": "Attributes that should be stable changed for claims marked Closed in prior (or otherwise stable)."
+      },
+      "grouping_key": "CLM-G::Subline 2 closed-claim drift",
+      "instance_count": 3,
+      "delta_summary": {
+        "claims_affected": 3
+      },
+      "instances": [
+        {
+          "entity_key": "C1--00253",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "D107"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "D104"
+            }
+          },
+          "prior_values": {
+            "Claim Status": "Closed"
+          },
+          "current_values": {
+            "Claim Status": "NA"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00253",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "F107"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "F104"
+            }
+          },
+          "prior_values": {
+            "Loss State": "FL"
+          },
+          "current_values": {
+            "Loss State": "CA"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00253",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "G107"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "G104"
+            }
+          },
+          "prior_values": {
+            "Umbrella Limit": 10000000
+          },
+          "current_values": {
+            "Umbrella Limit": 1000000
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00414",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "H170"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "H165"
+            }
+          },
+          "prior_values": {
+            "Accident Date": "2023-06-23"
+          },
+          "current_values": {
+            "Accident Date": "2022-06-23"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00414",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "E170"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "E165"
+            }
+          },
+          "prior_values": {
+            "Policy Eff Date": "2022-10-07"
+          },
+          "current_values": {
+            "Policy Eff Date": "2022-07-10"
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "C1--00237",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "C98"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cell": "C96"
+            }
+          },
+          "prior_values": {
+            "Company Name": "20-2-00174"
+          },
+          "current_values": {
+            "Company Name": "20-2-00408"
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 6,
+      "suggested_action": "Validate claim key linkage and source mapping; confirm correct loss state/limits/dates and whether the 'NA' status is a data defect."
+    },
+    {
+      "rule_id": "CLM-A",
+      "title": "Claim date logic violation (Accident Date before Policy Effective Date)",
+      "severity": "Critical",
+      "context": {
+        "logic": "Accident Date must be on/after Policy Eff Date"
+      },
+      "grouping_key": "CLM-A::date_logic",
+      "instance_count": 1,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_key": "C1--00414",
+          "where": {
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 2)",
+              "cells": [
+                "E165",
+                "H165"
+              ]
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Policy Eff Date": "2022-07-10",
+            "Accident Date": "2022-06-23"
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Correct the policy effective date and/or accident date for C1--00414; confirm date conventions (inception vs attachment) and refresh any derived AY fields."
+    },
+    {
+      "rule_id": "CLM-C",
+      "title": "Structural drift in large-claim fields (Subline 1: Loss State/ANO/DCC removed; Expense added)",
+      "severity": "Medium",
+      "context": {
+        "notes": "Reduces validation and continuity (loss state missing; ANO/DCC split removed)."
+      },
+      "grouping_key": "CLM-C::Subline 1 schema drift",
+      "instance_count": 1,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_key": "Large Claims (subline 1) schema",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Large Claims (subline 1)",
+              "cells": [
+                "F7",
+                "J7",
+                "K7"
+              ]
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Large Claims (subline 1)",
+              "cells": [
+                "I7"
+              ]
+            }
+          },
+          "prior_values": {
+            "present_columns": [
+              "Loss State",
+              "ANO",
+              "DCC"
+            ]
+          },
+          "current_values": {
+            "present_columns": [
+              "Expense"
+            ],
+            "missing_columns": [
+              "Loss State",
+              "ANO",
+              "DCC"
+            ]
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Provide Loss State and clarify whether Expense = ANO+DCC; if so, either restore the split or document mapping for continuity."
+    },
+    {
+      "rule_id": "PRM-A",
+      "title": "Historical written premium drift vs prior submission (Subline 1, CA 2016 spike)",
+      "severity": "High",
+      "context": {
+        "basis": "WP by State & Segment; Subline 1 block; Total row reconciles but CA cell changed materially."
+      },
+      "grouping_key": "PRM-A::WP Subline1 state-year",
+      "instance_count": 1,
+      "delta_summary": {
+        "delta": 38344887.9,
+        "rel": 8.282292790716618
+      },
+      "instances": [
+        {
+          "entity_key": {
+            "state": "CA",
+            "year": 2016
+          },
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "WP by State & Segment",
+              "cell": "C68"
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "WP by State & Segment",
+              "cell": "C68"
+            }
+          },
+          "prior_values": {
+            "WP": 4629743.1
+          },
+          "current_values": {
+            "WP": 42974631.0
+          },
+          "deltas": {
+            "abs": 38344887.9
+          }
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Verify CA 2016 Subline 1 written premium in current file (appears ~9.3\u00d7 prior). Check for unit, copy/paste, or column shift errors; reconcile to source system."
+    },
+    {
+      "rule_id": "PRM-C",
+      "title": "Current projections vs historical trend (WP by State & Segment totals materially below 2022\u20132023)",
+      "severity": "High",
+      "context": {
+        "data_as_of": "11/30/2024 (from Large Claims tabs); 2024 treated as potentially incomplete; benchmark uses 2022\u20132023 averages.",
+        "thresholds": {
+          "flag_rel": 0.2,
+          "flag_abs": 250000
+        }
+      },
+      "grouping_key": "PRM-C::WP projection below trend",
+      "instance_count": 3,
+      "delta_summary": {
+        "combined_rel": -0.4860943436792266,
+        "subline1_rel": -0.6332332322762529,
+        "subline2_rel": -0.29460999808996313
+      },
+      "instances": [
+        {
+          "entity_key": "Combined total",
+          "where": {
+            "current": {
+              "workbook": "current",
+              "sheet": "WP by State & Segment",
+              "cell": "L58"
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Projection": 56811443.47826088,
+            "Benchmark_avg_2022_2023": 110548391.08990055
+          },
+          "deltas": {
+            "abs": -53736947.61163967,
+            "rel": -0.4860943436792266
+          }
+        },
+        {
+          "entity_key": "Subline 1 total",
+          "where": {
+            "current": {
+              "workbook": "current",
+              "sheet": "WP by State & Segment",
+              "cell": "L114"
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Projection": 22927617.39130434,
+            "Benchmark_avg_2022_2023": 62512799.43818051
+          },
+          "deltas": {
+            "abs": -39585182.04687618,
+            "rel": -0.6332332322762529
+          }
+        },
+        {
+          "entity_key": "Subline 2 total",
+          "where": {
+            "current": {
+              "workbook": "current",
+              "sheet": "WP by State & Segment",
+              "cell": "G169"
+            }
+          },
+          "prior_values": null,
+          "current_values": {
+            "Projection": 33883826.08695652,
+            "Benchmark_avg_2022_2023": 48035591.65172
+          },
+          "deltas": {
+            "abs": -14151765.564763479,
+            "rel": -0.29460999808996313
+          }
+        }
+      ],
+      "samples_returned": 3,
+      "suggested_action": "Confirm whether projection is partial-year, excludes Subline 3, or reflects planned portfolio shrink. Provide pipeline/business plan support and reconcile to in-force limit profile totals."
+    },
+    {
+      "rule_id": "EXP-D",
+      "title": "In-force limit profile totals do not reconcile (Combined \u2260 sum of Sublines) \u2014 likely formula/scope error",
+      "severity": "High",
+      "context": {
+        "basis": "Limit Profile (in-force); inforce premium sums by limit band"
+      },
+      "grouping_key": "EXP-D::LimitProfile combined mismatch",
+      "instance_count": 1,
+      "delta_summary": {
+        "current_combined_sum": 64224540.489999995,
+        "current_sub1_plus_sub2_sum": 128449080.97999999,
+        "difference": -64224540.489999995
+      },
+      "instances": [
+        {
+          "entity_key": "Inforce premium sums",
+          "where": {
+            "current": {
+              "workbook": "current",
+              "sheet": "Limit Profile (in-force)",
+              "ranges": {
+                "Combined_inforce_premium_range": "B8:B14",
+                "Subline1_inforce_premium_range": "B17:B23",
+                "Subline2_inforce_premium_range": "B26:B32"
+              }
+            },
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Limit Profile (in-force)",
+              "ranges": {
+                "Combined_inforce_premium_range": "B8:B14",
+                "Subline1_inforce_premium_range": "B17:B23",
+                "Subline2_inforce_premium_range": "B26:B32",
+                "Subline3_inforce_premium_range": "B35:B40"
+              }
+            }
+          },
+          "prior_values": {
+            "Combined_sum": 168043605.76,
+            "Sum_sublines1_2_3": 168043605.76
+          },
+          "current_values": {
+            "Combined_sum": 64224540.489999995,
+            "Sum_sublines1_2": 128449080.97999999
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 1,
+      "suggested_action": "Check formulas/references in the current 'combined inforce limit profile' block; confirm whether it is intended to be Combined across all included sublines (1+2). Rebuild combined totals from subline blocks if needed."
+    },
+    {
+      "rule_id": "RTC-E",
+      "title": "Rate change exhibit granularity/method changed (New vs Renewal columns removed)",
+      "severity": "Medium",
+      "context": {
+        "notes": "Prior provides State\u00d7Year with New/Renewal/Combined; Current provides State\u00d7Year with single combined rate only."
+      },
+      "grouping_key": "RTC-E::rate_change_method",
+      "instance_count": 2,
+      "delta_summary": null,
+      "instances": [
+        {
+          "entity_key": "Rate Change (subline 1)",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Rate Change (subline 1)",
+              "cells": [
+                "C8",
+                "D8",
+                "E8"
+              ]
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Rate Change (subline 1)",
+              "cells": [
+                "C8"
+              ]
+            }
+          },
+          "prior_values": {
+            "columns": [
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          },
+          "current_values": {
+            "columns": [
+              "Rate change (%)"
+            ]
+          },
+          "deltas": null
+        },
+        {
+          "entity_key": "Rate Change (subline 2)",
+          "where": {
+            "prior": {
+              "workbook": "prior",
+              "sheet": "Rate Change (subline 2)",
+              "cells": [
+                "C8",
+                "D8",
+                "E8"
+              ]
+            },
+            "current": {
+              "workbook": "current",
+              "sheet": "Rate Change (subline 2)",
+              "cells": [
+                "C8"
+              ]
+            }
+          },
+          "prior_values": {
+            "columns": [
+              "New business",
+              "renewal business",
+              "Combined"
+            ]
+          },
+          "current_values": {
+            "columns": [
+              "Rate change (%)"
+            ]
+          },
+          "deltas": null
+        }
+      ],
+      "samples_returned": 2,
+      "suggested_action": "If the underlying data still supports New vs Renewal split, retain it for continuity; otherwise document the methodology change and (ideally) provide restated history on the new basis."
+    }
+  ]
+}
